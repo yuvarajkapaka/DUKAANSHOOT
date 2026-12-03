@@ -14,7 +14,7 @@ import type { Role } from "@/lib/market/types";
 import { SHOP_TYPES, type ShopType } from "@/lib/types";
 import { cn, safeNext } from "@/lib/utils";
 
-const input = "min-h-14 rounded-2xl border-2 border-line bg-paper px-4 text-lg font-normal outline-none focus:border-accent";
+const input = "field";
 
 /** Role pick (if missing) → sellers: shop details · buyers: name + city. */
 function OnboardingInner() {
@@ -97,7 +97,7 @@ function OnboardingInner() {
       ) : (
         <>
           <h1 className="mt-4 font-display text-3xl font-bold">{role === "seller" ? tb("sellerTitle") : tb("buyerTitle")}</h1>
-          {role === "seller" ? <p className="mt-3 rounded-2xl bg-saffron-100 px-4 py-3 text-lg font-semibold text-saffron-800">{t("freeCredits")}</p> : null}
+          {role === "seller" ? <p className="mt-3 rounded-[var(--radius-card)] bg-haldi/25 px-4 py-3 text-lg font-semibold text-ink">{t("freeCredits")}</p> : null}
 
           <label className="mt-6 grid gap-2 text-lg font-semibold">
             {role === "seller" ? t("shopName") : tb("yourName")}
@@ -127,11 +127,11 @@ function OnboardingInner() {
                         aria-checked={type === s}
                         onClick={() => setType(s)}
                         className={cn(
-                          "edge flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl bg-paper text-[14px] font-semibold shadow-soft transition hover:-translate-y-0.5 active:scale-95",
+                          "edge flex min-h-20 flex-col items-center justify-center gap-1 rounded-[var(--radius-card)] bg-paper text-[14px] font-semibold shadow-soft transition hover:-translate-y-0.5 active:scale-95",
                           type === s ? "border-accent" : "border-transparent",
                         )}
                       >
-                        <Icon className="size-6 text-accent-strong" aria-hidden />
+                        <Icon className="size-6 text-ink-soft" aria-hidden />
                         {ts(s)}
                       </button>
                     );

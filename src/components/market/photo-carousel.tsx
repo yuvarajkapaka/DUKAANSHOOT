@@ -55,7 +55,7 @@ export const PhotoCarousel = forwardRef<HTMLDivElement, { images: string[]; alt:
                 aria-label={t("photo", { n: n + 1, total: images.length })}
                 onClick={() => setI(n)}
                 onMouseEnter={() => setI(n)}
-                className={cn("relative aspect-[4/5] overflow-hidden rounded-xl bg-cream-deep transition-all duration-300", n === i ? "shadow-[0_0_0_2px_var(--gold)]" : "opacity-60 shadow-[0_0_0_1px_var(--hairline)] hover:opacity-100")}
+                className={cn("relative aspect-[4/5] overflow-hidden rounded-md bg-cream-deep transition-[opacity,box-shadow] duration-150", n === i ? "shadow-[0_0_0_2px_var(--fg)]" : "opacity-55 hover:opacity-100")}
               >
                 <SmartImage src={src} alt="" sizes="76px" />
               </button>
@@ -64,11 +64,11 @@ export const PhotoCarousel = forwardRef<HTMLDivElement, { images: string[]; alt:
         ) : (
           <span className="hidden lg:block" />
         )}
-        {/* a gallery mount: paper, brass hairline, generous margin around the print */}
-        <div className="anim-pop-in card-lux edge-gold p-2.5 md:p-3.5">
+        {/* the photograph, edge to edge — no mount, no frame */}
+        <div>
         <div
           ref={heroRef}
-          className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-cream-deep shadow-[inset_0_0_0_1px_var(--hairline)] [@media(hover:hover)]:cursor-zoom-in"
+          className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-cream-deep [@media(hover:hover)]:cursor-zoom-in"
           style={{ viewTransitionName: "product-hero" }}
           onMouseMove={(e) => {
             if (window.innerWidth < 1024) return;
@@ -118,7 +118,7 @@ export const PhotoCarousel = forwardRef<HTMLDivElement, { images: string[]; alt:
                 onClick={() => setI(n)}
                 className="flex h-6 min-w-6 items-center justify-center"
               >
-                <span className={cn("h-1.5 rounded-full transition-all duration-300", n === i ? "w-7 bg-[linear-gradient(90deg,var(--gold-light),var(--gold))]" : "w-1.5 bg-line")} />
+                <span className={cn("h-[3px] w-6 rounded-full transition-colors duration-200", n === i ? "bg-ink" : "bg-line")} />
               </button>
             ))}
           </div>
@@ -142,7 +142,7 @@ export const PhotoCarousel = forwardRef<HTMLDivElement, { images: string[]; alt:
             </Zoomable>
             <div className="safe-bottom flex justify-center gap-2 pt-2" aria-hidden>
               {images.map((_, n) => (
-                <span key={n} className={cn("h-2 rounded-full transition-all", n === i ? "w-6 bg-accent" : "w-2 bg-white/40")} />
+                <span key={n} className={cn("h-[3px] w-6 rounded-full transition-colors duration-200", n === i ? "bg-white" : "bg-white/30")} />
               ))}
             </div>
           </motion.div>

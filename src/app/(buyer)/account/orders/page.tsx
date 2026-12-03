@@ -11,6 +11,7 @@ import { EmptyState, ErrorState, PullToRefresh } from "@/components/ui/feedback"
 
 function OrdersInner() {
   const t = useTranslations("orders");
+  const tcart = useTranslations("cart");
   const { market, profile } = useAuthed();
   const orders = useMarketQuery(() => market.listMyOrders(profile.id), [market, profile.id], ["orders"]);
   return (
@@ -34,7 +35,7 @@ function OrdersInner() {
                 <Button asChild>
                   <Link href="/market">
                     <Search aria-hidden />
-                    {t("title")}
+                    {tcart("browse")}
                   </Link>
                 </Button>
               }

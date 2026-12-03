@@ -14,7 +14,7 @@ import { ensureShop } from "@/lib/client/ensure-shop";
 import { cropAndCompress, loadImage } from "@/lib/client/image";
 import { slugify, type Shop } from "@/lib/market/types";
 
-const input = "min-h-12 w-full rounded-xl border-2 border-line bg-paper px-3 text-lg outline-none focus:border-accent";
+const input = "field";
 
 export default function ShopSettingsPage() {
   const t = useTranslations("shopSettings");
@@ -38,7 +38,7 @@ export default function ShopSettingsPage() {
   const url = shop && typeof window !== "undefined" ? `${location.origin}/shop/${shop.slug}` : "";
   useEffect(() => {
     if (!url) return;
-    void import("qrcode").then((QR) => QR.toDataURL(url, { margin: 1, width: 480, color: { dark: "#1E1B4B", light: "#FFFFFF" } }).then(setQr));
+    void import("qrcode").then((QR) => QR.toDataURL(url, { margin: 1, width: 480, color: { dark: "#16140F", light: "#FFFFFF" } }).then(setQr));
   }, [url]);
 
   const pickLogo = async (file?: File) => {
@@ -86,7 +86,7 @@ export default function ShopSettingsPage() {
       <main className="mx-auto max-w-6xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start lg:gap-6 lg:px-6">
         <div className="lg:sticky lg:top-24">
         {/* share */}
-        <section className="rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
+        <section className="card-lux p-4 md:p-5">
           <h2 className="text-lg">{t("share")}</h2>
           <div className="mt-3 flex items-center gap-4">
             {qr ? (
@@ -127,7 +127,7 @@ export default function ShopSettingsPage() {
         </div>
         <div>
         {/* details */}
-        <section className="mt-4 grid gap-3 lg:mt-0 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
+        <section className="mt-4 grid gap-3 lg:mt-0 card-lux p-4 md:p-5">
           <h2 className="text-lg">{t("details")}</h2>
           <div className="flex items-center gap-3">
             <ShopLogo shop={{ logo, name: form.name }} size={64} />
@@ -143,9 +143,9 @@ export default function ShopSettingsPage() {
           </label>
           <label className="grid gap-1 font-semibold">
             {t("slug")}
-            <span className="flex items-center rounded-xl border-2 border-line bg-paper focus-within:border-accent">
+            <span className="flex items-center rounded-[var(--radius-btn)] border border-line bg-paper transition-[border-color,box-shadow] duration-150 focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--fg)]">
               <span className="pl-3 text-ink-soft">/shop/</span>
-              <input className="min-h-12 w-full bg-transparent pr-3 text-lg outline-none" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} />
+              <input className="min-h-12 w-full bg-transparent pr-3 text-[17px] outline-none" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} />
             </span>
           </label>
           <div className="grid grid-cols-2 gap-3">
@@ -191,7 +191,7 @@ export default function ShopSettingsPage() {
             ] as const
           ).map(([href, Icon, label]) => (
             <Link key={href} href={href} className="flex min-h-14 items-center gap-3 border-b border-line px-4 font-semibold last:border-0 active:bg-accent-soft">
-              <Icon className="size-6 text-accent-strong" aria-hidden />
+              <Icon className="size-6 text-ink-soft" aria-hidden />
               <span className="flex-1">{label}</span>
               <ChevronRight className="size-5 text-ink-soft" aria-hidden />
             </Link>

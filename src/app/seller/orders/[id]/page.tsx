@@ -44,7 +44,7 @@ export default function SellerOrderPage() {
         ) : (
           <>
             <div>
-            <section className="rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
+            <section className="card-lux p-4 md:p-5">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold text-ink-soft">{ts("buyer")}</p>
@@ -53,8 +53,8 @@ export default function SellerOrderPage() {
                 </div>
                 <StatusPill status={o.status} />
               </div>
-              <div className="mt-3 flex gap-2 rounded-2xl bg-saffron-50 p-3 text-[15px]">
-                {o.deliveryType === "delivery" ? <MapPin className="size-5 shrink-0 text-accent-strong" aria-hidden /> : <Store className="size-5 shrink-0 text-accent-strong" aria-hidden />}
+              <div className="mt-3 flex gap-2 rounded-[var(--radius-card)] bg-cream-deep p-3 text-[15px]">
+                {o.deliveryType === "delivery" ? <MapPin className="size-5 shrink-0 text-ink-soft" aria-hidden /> : <Store className="size-5 shrink-0 text-ink-soft" aria-hidden />}
                 <p>
                   <b>{o.deliveryType === "delivery" ? tco("homeDelivery") : tco("pickup")}</b>
                   {o.address ? ` · ${o.address.line1}, ${o.address.city} – ${o.address.pincode}` : ""}
@@ -70,11 +70,11 @@ export default function SellerOrderPage() {
               </Button>
             </section>
 
-            <section className="mt-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
+            <section className="mt-4 card-lux p-4 md:p-5">
               <ul className="divide-y divide-line">
                 {o.items.map((it) => (
                   <li key={it.id} className="flex gap-3 py-2">
-                    <span className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-lg bg-saffron-50">
+                    <span className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-lg bg-cream-deep">
                       <SmartImage src={it.image} alt="" sizes="56px" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -98,7 +98,7 @@ export default function SellerOrderPage() {
             </section>
 
             </div>
-            <section className="mt-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft lg:sticky lg:top-24 lg:mt-0">
+            <section className="mt-4 card-lux p-4 md:p-5 lg:sticky lg:top-24 lg:mt-0">
               <StatusTimeline order={o} />
             </section>
           </>

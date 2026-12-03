@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { haptic } from "@/lib/client/effects";
 import { gridDelay, inView, rise } from "@/lib/motion";
+import { useTabEntry } from "../ui/reveal";
 import { useMarketState } from "../market-state";
 import type { Product, Shop } from "@/lib/market/types";
 import { cn, rupees } from "@/lib/utils";
@@ -63,12 +64,13 @@ export function ProductCard({ product, shop, index = 0, priority }: { product: P
     }, 550);
   };
   const endPress = () => clearTimeout(press.current.timer);
+  const instant = useTabEntry();
   const href = `/product/${product.id}`;
   const sold = product.status === "soldout" || product.stock <= 0;
   const off = product.mrpPaise && product.mrpPaise > product.pricePaise ? Math.round((1 - product.pricePaise / product.mrpPaise) * 100) : 0;
   return (
     // reveals as its row scrolls in; the column sets a small left-to-right delay
-    <m.article {...inView} variants={rise} custom={gridDelay(index)} className="group relative">
+    <m.article {...inView} initial={instant ? false : "hidden"} variants={rise} custom={gridDelay(index)} className="group relative">
       <Link
         href={href}
         onClick={(e) => {
@@ -86,11 +88,11 @@ export function ProductCard({ product, shop, index = 0, priority }: { product: P
         onPointerLeave={endPress}
         onPointerCancel={endPress}
         onContextMenu={(e) => press.current.fired && e.preventDefault()}
-        className="card-lux block p-2.5 transition-[transform,box-shadow] duration-300 select-none hover:-translate-y-1.5 hover:shadow-warm active:scale-[0.98]"
+        className="block select-none"
       >
-        <div ref={imgRef} className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-cream-deep shadow-[inset_0_0_0_1px_var(--hairline)]">
-          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-            <SmartImage src={product.images[0]} alt={product.title} priority={priority} sizes={CARD_SIZES} className={cn(sold && "grayscale-[60%]")} />
+        <div ref={imgRef} className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-cream-deep">
+          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.035]">
+            <SmartImage src={product.images[0]} alt={product.title} priority={priority} sizes={CARD_SIZES} className={cn(sold && "grayscale-[70%]")} />
           </div>
           {/* mouse users: the second photo fades in on hover */}
           {product.images[1] ? (
@@ -98,39 +100,45 @@ export function ProductCard({ product, shop, index = 0, priority }: { product: P
               <SmartImage src={product.images[1]} alt="" sizes={CARD_SIZES} />
             </div>
           ) : null}
-          {sold ? <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgb(13_10_31/0.92),rgb(13_10_31/0.6))] py-2 text-center text-[13px] font-bold tracking-[0.12em] text-gold-light uppercase backdrop-blur-sm">{t("soldOut")}</span> : null}
-          {!sold && off ? <span className="absolute top-2.5 left-2.5 rounded-full bg-[linear-gradient(135deg,#1f9d57,#0f6b3a)] px-2 py-1 text-[11px] font-bold tracking-[0.06em] text-white shadow-[0_0_0_1px_rgb(255_255_255/0.35),0_4px_10px_-4px_rgb(0_0_0/0.6)]">{t("off", { n: off })}</span> : null}
-          {!sold && product.stock <= 3 ? <span className="glass-paper absolute bottom-2.5 left-2.5 rounded-full px-2 py-1 text-[11px] font-bold text-danger shadow-[0_0_0_1px_var(--hairline)]">{t("onlyLeft", { n: product.stock })}</span> : null}
-          {/* sticker price tag: wiggles while the card is hovered */}
-          {!sold ? <span className="sticker sticker-hover absolute right-2.5 bottom-2.5 px-2.5 py-1 font-display text-[15px] md:text-base">{rupees(product.pricePaise)}</span> : null}
+          {sold ? (
+            <span className="absolute inset-x-0 bottom-0 bg-night/85 py-2 text-center text-[14px] font-semibold text-ivory">{t("soldOut")}</span>
+          ) : (
+            // the hang tag
+            <span className="tag absolute bottom-2.5 left-2.5 text-[15px] md:text-base">{rupees(product.pricePaise)}</span>
+          )}
         </div>
-        <div className="px-1.5 pt-2 pb-1">
-          <p className="line-clamp-2 min-h-[2.5em] font-display text-[15px] leading-snug font-semibold">{product.title}</p>
-          <p className="mt-1 flex items-baseline gap-1.5 text-[13px] text-ink-soft">
-            {sold ? <span className="font-display text-base font-bold text-ink">{rupees(product.pricePaise)}</span> : null}
-            {off ? <span className="line-through">{rupees(product.mrpPaise!)}</span> : null}
-            {shop ? <span className="truncate">{shop.name} · {shop.city}</span> : null}
+        <div className="pt-2.5 pr-1">
+          <p className="line-clamp-2 text-[15px] leading-snug font-medium">{product.title}</p>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[14px] text-ink-soft">
+            {sold ? <span className="num text-[15px] font-bold text-ink">{rupees(product.pricePaise)}</span> : null}
+            {off ? (
+              <span className="num">
+                <span className="line-through">{rupees(product.mrpPaise!)}</span> <span className="font-semibold text-leaf">{t("off", { n: off })}</span>
+              </span>
+            ) : null}
+            {!sold && product.stock <= 3 ? <span className="font-semibold text-danger">{t("onlyLeft", { n: product.stock })}</span> : null}
           </p>
+          {shop ? <p className="mt-0.5 truncate text-[14px] text-ink-soft">{shop.name} · {shop.city}</p> : null}
         </div>
       </Link>
-      <HeartButton productId={product.id} className="absolute top-3.5 right-3.5" />
+      <HeartButton productId={product.id} className="absolute top-2 right-2" />
     </m.article>
   );
 }
 
 export function ProductGrid({ children, wide }: { children: React.ReactNode; wide?: boolean }) {
-  return <div className={cn("grid grid-cols-2 gap-3 md:gap-4", wide ? "md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" : "md:grid-cols-3")}>{children}</div>;
+  return <div className={cn("grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-5 md:gap-y-8", wide ? "md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" : "md:grid-cols-3")}>{children}</div>;
 }
 
 export function ProductGridSkeleton({ n = 6, wide }: { n?: number; wide?: boolean }) {
   return (
-    <div className={cn("grid grid-cols-2 gap-3 md:gap-4", wide ? "md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" : "md:grid-cols-3")} aria-busy="true">
+    <div className={cn("grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-5 md:gap-y-8", wide ? "md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" : "md:grid-cols-3")} aria-busy="true">
       {Array.from({ length: n }, (_, i) => (
-        <div key={i} className="card-lux p-2.5">
-          <div className="skeleton aspect-[4/5] rounded-[20px]" />
-          <div className="space-y-2 px-1.5 pt-2.5 pb-1">
+        <div key={i}>
+          <div className="skeleton aspect-[4/5] rounded-[10px]" />
+          <div className="space-y-2 pt-2.5">
             <div className="skeleton h-4 rounded" />
-            <div className="skeleton h-5 w-1/2 rounded" />
+            <div className="skeleton h-4 w-1/2 rounded" />
           </div>
         </div>
       ))}

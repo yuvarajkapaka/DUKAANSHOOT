@@ -30,7 +30,7 @@ export function BeforeAfter({ before, after, className }: { before: string; afte
         <SmartImage src={before} alt={t("before")} sizes="480px" />
       </div>
       <span className="absolute top-3 left-3 rounded-full bg-night/75 px-3 py-1 text-sm font-semibold text-white">{t("before")}</span>
-      <span className="absolute top-3 right-3 rounded-full bg-accent px-3 py-1 text-sm font-semibold text-on-accent">{t("after")}</span>
+      <span className="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-sm font-semibold text-night">{t("after")}</span>
       <div className="absolute inset-y-0 w-0.5 bg-white shadow" style={{ left: `${pos}%` }} aria-hidden />
       <input
         type="range"
@@ -42,7 +42,7 @@ export function BeforeAfter({ before, after, className }: { before: string; afte
         className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
       />
       <span
-        className="pointer-events-none absolute top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-night shadow-lg"
+        className="pointer-events-none absolute top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-night shadow-[var(--shadow-e2)]"
         style={{ left: `${pos}%` }}
         aria-hidden
       >

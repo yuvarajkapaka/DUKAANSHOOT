@@ -37,7 +37,7 @@ function NotificationsInner() {
         {!list.data ? (
           <div className="space-y-2">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="skeleton h-20 rounded-2xl" />
+              <div key={i} className="skeleton h-20 rounded-[var(--radius-card)]" />
             ))}
           </div>
         ) : !list.data.length ? (
@@ -55,14 +55,14 @@ function NotificationsInner() {
                 const Icon = ICON[n.type] ?? Bell;
                 return (
                   <li key={n.id} style={{ "--i": i } as React.CSSProperties}>
-                    <Link href={n.link} className={cn("flex gap-3 rounded-2xl bg-paper p-3 shadow-soft transition-transform active:scale-[0.98]", !n.read && "ring-2 ring-accent")}>
+                    <Link href={n.link} className={cn("flex gap-3 card-lux p-3 transition-transform active:scale-[0.98]", !n.read && "ring-2 ring-accent")}>
                       <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-full", n.read ? "bg-line text-ink-soft" : "bg-accent text-on-accent")}>
                         <Icon className="size-5" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold">{n.title}</span>
                         <span className="block truncate text-[15px] text-ink-soft">{n.body}</span>
-                        <span className="text-xs text-ink-soft">{date(n.createdAt)}</span>
+                        <span className="text-[13px] text-ink-soft">{date(n.createdAt)}</span>
                       </span>
                     </Link>
                   </li>

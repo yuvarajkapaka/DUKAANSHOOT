@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { spring } from "@/lib/motion";
-import { Check, ClipboardPaste, Coins, ExternalLink, ImageUp, Rocket, Sparkles, Wand2 } from "lucide-react";
+import { Check, ClipboardPaste, Coins, ExternalLink, ImageUp, Rocket, Aperture, Shuffle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
@@ -140,7 +140,7 @@ export function Studio() {
             }}
             className={cn(
               "relative mt-3 flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-[var(--radius-lux)] border-2 border-dashed bg-cream-deep/40 text-center transition-colors",
-              dragging ? "border-accent bg-accent-soft" : "border-line hover:border-accent hover:bg-saffron-50",
+              dragging ? "border-accent bg-accent-soft" : "border-line hover:border-accent hover:bg-cream-deep",
             )}
           >
             {garment ? (
@@ -148,7 +148,7 @@ export function Studio() {
               <img src={garment.preview} alt={tl("itemLabel")} className="absolute inset-0 size-full object-cover" />
             ) : (
               <>
-                <ImageUp className="size-12 text-accent-strong" aria-hidden />
+                <ImageUp className="size-12 text-ink-soft" aria-hidden />
                 <span className="px-6 font-semibold">{t("gallery")}</span>
                 <span className="flex items-center gap-1.5 text-sm text-ink-soft">
                   <ClipboardPaste className="size-4" aria-hidden />
@@ -208,7 +208,7 @@ export function Studio() {
                 toast.success(tl("quickPicked"));
               }}
             >
-              <Wand2 aria-hidden />
+              <Shuffle aria-hidden />
               {tl("quickPick")}
             </Button>
           </div>
@@ -222,7 +222,7 @@ export function Studio() {
           </h2>
           {enough ? (
             <Button size="lg" block className="mt-3" disabled={!garment || busy} loading={busy && !running} onClick={make}>
-              <Sparkles aria-hidden />
+              <Aperture aria-hidden />
               {tl("makeN", { count: PHOTO_COUNT })}
             </Button>
           ) : (
@@ -243,7 +243,7 @@ export function Studio() {
                 <div className="grid grid-cols-2 gap-3">
                   <AnimatePresence>
                     {gen.images.map((im, i) => (
-                      <motion.div key={im.id} initial={{ opacity: 0, scale: 0.9, rotate: i % 2 ? 3 : -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ ...spring.joy, delay: i * 0.15 }} className="overflow-hidden rounded-xl bg-saffron-50 shadow-soft">
+                      <motion.div key={im.id} initial={{ opacity: 0, scale: 0.9, rotate: i % 2 ? 3 : -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ ...spring.joy, delay: i * 0.15 }} className="overflow-hidden rounded-xl bg-cream-deep shadow-soft">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={im.thumb ?? im.url} alt={tr("photoN", { n: i + 1, total: gen.images.length })} className="aspect-[4/5] w-full object-cover" />
                       </motion.div>
@@ -267,7 +267,7 @@ export function Studio() {
               <div className="grid grid-cols-2 gap-3" aria-hidden>
                 {[0, 1, 2, 3].map((i) => (
                   <div key={i} className="flex aspect-[4/5] items-center justify-center rounded-xl border-2 border-dashed border-line text-line">
-                    {garment ? <Check className="size-6 text-ink-soft/40" /> : <Sparkles className="size-6" />}
+                    {garment ? <Check className="size-6 text-ink-soft/40" /> : <Aperture className="size-6" />}
                   </div>
                 ))}
               </div>

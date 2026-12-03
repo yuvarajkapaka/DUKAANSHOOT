@@ -13,13 +13,13 @@ export function GenerationCard({ gen, index }: { gen: Generation; index: number 
   return (
     <motion.div {...inView} variants={rise} custom={gridDelay(index)}>
       <Link href={`/seller/create/results/${gen.id}`} className="group block overflow-hidden rounded-[var(--radius-card)] bg-paper shadow-soft">
-        <div className="relative aspect-[4/5] bg-saffron-50">
+        <div className="relative aspect-[4/5] bg-cream-deep">
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={cover} alt={t(gen.garmentType)} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-active:scale-[1.03]" />
           ) : gen.status === "running" ? (
             <div className="skeleton flex size-full items-center justify-center">
-              <Loader2 className="relative z-10 size-8 animate-spin text-saffron-700" aria-hidden />
+              <Loader2 className="relative z-10 size-8 animate-spin text-ink-soft" aria-hidden />
             </div>
           ) : (
             <div className="flex size-full items-center justify-center text-ink-soft">

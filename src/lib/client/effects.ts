@@ -81,6 +81,6 @@ export function flyToCart(from: HTMLElement) {
 export async function confetti(opts: { y?: number; count?: number } = {}) {
   if (reduced()) return;
   const { default: c } = await import("canvas-confetti");
-  const colors = ["#E8871E", "#E11D48", "#FACC15", "#16A34A", "#2563EB"];
+  const colors = ["#C8155E", "#F3B21B", "#C2381F", "#263A8C", "#4C6A2E"]; // the dye palette
   c({ particleCount: opts.count ?? 90, spread: 75, startVelocity: 38, origin: { y: opts.y ?? 0.45 }, colors, scalar: 0.9, ticks: 160, disableForReducedMotion: true });
 }

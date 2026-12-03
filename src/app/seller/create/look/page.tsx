@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { EASE, iconSwap } from "@/lib/motion";
-import { Check, Coins, Mic, Sparkles, Wand2 } from "lucide-react";
+import { Check, Coins, Mic, Aperture, Shuffle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -102,7 +102,7 @@ export default function LookPage() {
 
       <main className="mx-auto max-w-3xl px-4 pb-40">
         {/* item + quick actions */}
-        <div className="mt-4 flex items-center gap-3 rounded-[var(--radius-card)] bg-paper p-3 shadow-soft">
+        <div className="mt-4 flex items-center gap-3 card-lux p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={garment.preview} alt={t("itemLabel")} className="size-16 shrink-0 rounded-xl object-cover" />
           <div className="min-w-0 flex-1">
@@ -119,7 +119,7 @@ export default function LookPage() {
                 </motion.span>
               ) : (
                 <motion.span key="wand" {...iconSwap}>
-                  <Wand2 aria-hidden />
+                  <Shuffle aria-hidden />
                 </motion.span>
               )}
             </AnimatePresence>
@@ -140,7 +140,7 @@ export default function LookPage() {
         <div className="mx-auto max-w-3xl">
           {enough ? (
             <Button size="xl" block onClick={make} loading={busy}>
-              {!busy ? <Sparkles aria-hidden /> : null}
+              {!busy ? <Aperture aria-hidden /> : null}
               <span className="flex flex-col items-start leading-tight">
                 <span>{t("makeN", { count: PHOTO_COUNT })}</span>
                 <span className="text-[15px] font-medium">({t("usesCredits", { count: PHOTO_COUNT })})</span>
@@ -163,12 +163,12 @@ export default function LookPage() {
       <Sheet open={listening} onOpenChange={(o) => !o && stopRef.current()} title={t("listening")}>
         <div className="flex flex-col items-center gap-4 pb-8">
           <motion.span
-            className="flex size-28 items-center justify-center rounded-full bg-foil shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold-deep)_45%,transparent),0_18px_36px_-14px_rgb(21_18_46/0.55)]"
+            className="flex size-28 items-center justify-center rounded-full bg-accent text-on-accent"
             // functional, not decorative: it breathes only while the mic is actually listening
             animate={{ scale: [1, 1.08, 1] }}
             transition={{ repeat: Infinity, duration: 1.4, ease: EASE.inOut }}
           >
-            <Mic className="size-12 text-ink" aria-hidden />
+            <Mic className="size-12" aria-hidden />
           </motion.span>
           <p className="text-center text-lg text-ink-soft">{t("voiceHint")}</p>
         </div>

@@ -72,7 +72,7 @@ function OrderInner() {
             </div>
 
             <div className="lg:mt-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
-            <section className="mt-3 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft lg:sticky lg:top-24 lg:mt-0">
+            <section className="mt-3 card-lux p-4 md:p-5 lg:sticky lg:top-24 lg:mt-0">
               <p className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-1 text-xs font-bold text-green-800 dark:bg-green-950 dark:text-green-300">
                 <Radio className="size-3.5" aria-hidden />
                 {t("live")}
@@ -81,12 +81,12 @@ function OrderInner() {
             </section>
 
             <div>
-            <section className="mt-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft lg:mt-0">
-              <h2 className="mb-2 text-lg">{t("details")}</h2>
+            <section className="mt-4 card-lux p-4 md:p-5 lg:mt-0">
+              <h2 className="mb-2 font-display text-2xl leading-tight">{t("details")}</h2>
               <ul className="divide-y divide-line">
                 {o.items.map((it) => (
                   <li key={it.id} className="flex gap-3 py-2">
-                    <span className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-lg bg-saffron-50">
+                    <span className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-lg bg-cream-deep">
                       <SmartImage src={it.image} alt="" sizes="56px" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -104,8 +104,8 @@ function OrderInner() {
                 <span>{rupees(o.totalPaise)}</span>
               </p>
               <p className="text-sm text-ink-soft">{o.paymentMethod === "cod" ? tco("cod") : tco("payAtShop")}</p>
-              <div className="mt-3 flex gap-2 rounded-2xl bg-saffron-50 p-3 text-[15px]">
-                {o.deliveryType === "delivery" ? <MapPin className="size-5 shrink-0 text-accent-strong" aria-hidden /> : <Store className="size-5 shrink-0 text-accent-strong" aria-hidden />}
+              <div className="mt-3 flex gap-2 rounded-[var(--radius-card)] bg-cream-deep p-3 text-[15px]">
+                {o.deliveryType === "delivery" ? <MapPin className="size-5 shrink-0 text-ink-soft" aria-hidden /> : <Store className="size-5 shrink-0 text-ink-soft" aria-hidden />}
                 <div>
                   <p className="font-semibold">{o.deliveryType === "delivery" ? t("deliverTo") : t("pickupFrom")}</p>
                   <p className="text-ink-soft">{o.address ? `${o.address.line1}, ${o.address.city} – ${o.address.pincode}` : `${o.shopName}${shop.data ? `, ${shop.data.city}` : ""}`}</p>

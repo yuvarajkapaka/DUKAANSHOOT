@@ -18,7 +18,7 @@ export default function PrintQrPage() {
   const url = shop.data ? `${location.origin}/shop/${shop.data.slug}` : "";
   useEffect(() => {
     if (!url) return;
-    void import("qrcode").then((QR) => QR.toDataURL(url, { margin: 1, width: 900, color: { dark: "#1E1B4B", light: "#FFFFFF" } }).then(setQr));
+    void import("qrcode").then((QR) => QR.toDataURL(url, { margin: 1, width: 900, color: { dark: "#16140F", light: "#FFFFFF" } }).then(setQr));
   }, [url]);
 
   return (

@@ -193,7 +193,7 @@ export function Providers({ config, children }: { config: PublicAppConfig; child
           position="top-center"
           toastOptions={{
             style: { fontSize: 16, borderRadius: 16, padding: "14px 16px", fontFamily: "inherit" },
-            classNames: { toast: "!bg-night !text-white !border-0 !shadow-warm", description: "!text-white/80", icon: "!text-saffron-300" },
+            classNames: { toast: "!bg-night !text-ivory !border-0 !rounded-[12px] !shadow-[var(--shadow-e3)] !font-sans", description: "!text-ivory/75", icon: "!text-haldi" },
           }}
         />
       </SessionCtx.Provider>

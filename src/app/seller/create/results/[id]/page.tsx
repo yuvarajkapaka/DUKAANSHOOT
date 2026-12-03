@@ -250,18 +250,18 @@ export default function ResultsPage() {
         <main className="mx-auto max-w-6xl px-4 pb-40 lg:px-6">
           {justDone ? (
             <motion.p variants={enter} initial="hidden" animate="show" className="mt-2 font-display text-2xl">
-              {t("ready")} ✨
+              {t("ready")}
             </motion.p>
           ) : null}
           {gen.note === "sample" || gen.note === "fallback" ? (
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-night px-3 py-1.5 text-sm font-semibold text-saffron-200">
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-haldi/25 px-3 py-1.5 text-sm font-semibold text-ink">
               <Info className="size-4" aria-hidden />
               {gen.note === "sample" ? t("sampleNote") : t("fallbackNote")}
             </p>
           ) : null}
 
-          <p className="mt-3 flex gap-2 rounded-2xl bg-saffron-50 p-3 text-[15px] text-ink">
-            <Info className="mt-0.5 size-5 shrink-0 text-saffron-700" aria-hidden />
+          <p className="mt-3 flex gap-2 rounded-[var(--radius-card)] bg-cream-deep p-3 text-[15px] text-ink">
+            <Info className="mt-0.5 size-5 shrink-0 text-ink-soft" aria-hidden />
             {t("accuracy")}
           </p>
 
@@ -291,7 +291,7 @@ export default function ResultsPage() {
                 </span>
                 {regenerating[im.id] !== undefined ? (
                   <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/70 font-bold text-night">
-                    <Loader2 className="size-8 animate-spin text-saffron-700" aria-hidden />
+                    <Loader2 className="size-8 animate-spin text-ink-soft" aria-hidden />
                     {Math.round(regenerating[im.id])}%
                   </span>
                 ) : null}
@@ -302,16 +302,16 @@ export default function ResultsPage() {
           <div className="lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
           {beforeUrl && images[0] ? (
             <section className="mt-5 lg:mt-0">
-              <h2 className="mb-2 text-lg">{t("beforeAfter")}</h2>
+              <h2 className="mb-2 font-display text-2xl leading-tight">{t("beforeAfter")}</h2>
               <BeforeAfter before={beforeUrl} after={images[0].url} />
             </section>
           ) : null}
 
           <div className="lg:sticky lg:top-24">
           {/* text overlay */}
-          <section className="mt-5 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft lg:mt-0">
+          <section className="mt-5 card-lux p-4 md:p-5 lg:mt-0">
             <label className="flex min-h-12 cursor-pointer items-center gap-3">
-              <Type className="size-6 text-saffron-700" aria-hidden />
+              <Type className="size-6 text-ink-soft" aria-hidden />
               <span className="flex-1">
                 <span className="block text-lg font-semibold">{t("overlay")}</span>
                 <span className="text-[15px] text-ink-soft">{t("overlayHint")}</span>
@@ -337,7 +337,7 @@ export default function ResultsPage() {
                       value={overlay[key] ?? ""}
                       placeholder={ph}
                       onChange={(e) => setOverlay((o) => ({ ...o, [key]: e.target.value }))}
-                      className="min-h-12 rounded-xl border-2 border-line bg-cream px-3 text-lg font-normal outline-none focus:border-saffron-500"
+                      className="field font-normal"
                     />
                   </label>
                 ))}

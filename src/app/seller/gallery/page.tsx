@@ -170,13 +170,13 @@ export default function GalleryPage() {
             <ImagePlus className="size-12" aria-hidden />
             {t("empty")}
             <Button asChild>
-              <Link href="/seller/create/capture">📷 {t("title")}</Link>
+              <Link href="/seller/create/capture">{t("title")}</Link>
             </Button>
           </div>
         ) : (
           groups.map((g) => (
             <section key={g.label} className="mt-5">
-              <h2 className="mb-2 text-[15px] font-bold tracking-wide text-ink-soft uppercase">{g.label}</h2>
+              <h2 className="mb-3 border-t border-line pt-3 text-[15px] font-semibold text-ink-soft">{g.label}</h2>
               <div className="grid grid-cols-3 gap-2 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
                 {g.tiles.map((tile, i) => {
                   const on = selected.has(tile.key);
@@ -193,15 +193,15 @@ export default function GalleryPage() {
                           aria-checked={on}
                           aria-label={tg(tile.garmentType)}
                           onClick={() => toggle(tile.key)}
-                          className={cn("relative block w-full overflow-hidden rounded-xl bg-saffron-100", on && "ring-3 ring-saffron-500")}
+                          className={cn("relative block w-full overflow-hidden rounded-md bg-cream-deep transition-shadow duration-150", on && "shadow-[0_0_0_2px_var(--color-accent)]")}
                         >
                           {img}
                           <span className="absolute top-1.5 right-1.5 rounded-full bg-white">
-                            {on ? <CheckCircle2 className="size-7 fill-saffron-500 text-ink" aria-hidden /> : <Circle className="size-7 text-ink-soft" aria-hidden />}
+                            {on ? <CheckCircle2 className="size-7 fill-accent text-white" aria-hidden /> : <Circle className="size-7 text-ink-soft" aria-hidden />}
                           </span>
                         </button>
                       ) : (
-                        <Link href={`/seller/create/results/${tile.genId}`} className="block overflow-hidden rounded-xl bg-saffron-50 shadow-soft">
+                        <Link href={`/seller/create/results/${tile.genId}`} className="block overflow-hidden rounded-md bg-cream-deep">
                           {img}
                         </Link>
                       )}
@@ -216,7 +216,7 @@ export default function GalleryPage() {
 
       {selecting ? (
         <div className="fixed-bar z-30 px-4 pb-2 md:pb-4">
-          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring.snappy} className="panel-night mx-auto max-w-3xl rounded-3xl p-3 text-white shadow-2xl">
+          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring.snappy} className="panel-ink mx-auto max-w-3xl rounded-[16px] p-3 shadow-[var(--shadow-e3)]">
             <p className="px-1 pb-2 font-semibold">{t("selected", { count: chosen.length })}</p>
             <div className="grid grid-cols-3 gap-2">
               <Button variant="whatsapp" size="sm" disabled={!chosen.length} loading={busy === "share"} onClick={share}>

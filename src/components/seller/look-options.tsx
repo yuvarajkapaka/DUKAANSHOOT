@@ -18,7 +18,7 @@ const MODEL_PHOTOS: Record<Gender, string> = {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-6 first:mt-0">
-      <h2 className="mb-3 text-lg">{title}</h2>
+      <h2 className="mb-3 border-t border-line pt-3 text-[15px] font-semibold">{title}</h2>
       {children}
     </section>
   );
@@ -26,13 +26,13 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /**
  * Model + background pickers: visual cards in a horizontal scroller (phones)
- * or a grid (wider panels). The selected card scales up with a glowing border.
+ * or a grid (wider panels). The selected card gets a 2px ink frame.
  */
 export function LookOptions({ look, setLook, panel }: { look: Look; setLook: (p: Partial<Look>) => void; panel?: boolean }) {
   const t = useTranslations("look");
   const tb = useTranslations("backgrounds");
   const kid = look.gender === "girl" || look.gender === "boy";
-  const selected = "z-10 scale-[1.04] shadow-[0_0_0_2px_var(--gold),0_0_0_6px_color-mix(in_oklab,var(--gold)_20%,transparent),0_14px_30px_-12px_rgb(21_18_46/0.45)]";
+  const selected = "shadow-[0_0_0_2px_var(--fg)]";
   return (
     <div>
       <Section title={t("model")}>
@@ -44,7 +44,7 @@ export function LookOptions({ look, setLook, panel }: { look: Look; setLook: (p:
               role="radio"
               aria-checked={look.gender === g}
               onClick={() => setLook({ gender: g })}
-              className={cn("edge overflow-hidden rounded-2xl bg-paper shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 active:scale-95", look.gender === g ? selected : "")}
+              className={cn("card-lux overflow-hidden transition-[transform,box-shadow] duration-150 active:scale-[0.97]", look.gender === g ? selected : "hover:shadow-[0_0_0_1px_var(--fg)]")}
             >
               <Image src={MODEL_PHOTOS[g]} alt="" width={160} height={200} sizes="(max-width: 767px) 25vw, 160px" className="aspect-square w-full object-cover object-top" />
               <span className="block py-2 text-[15px] font-semibold">{t(g)}</span>
@@ -102,13 +102,13 @@ export function LookOptions({ look, setLook, panel }: { look: Look; setLook: (p:
               aria-checked={look.background === b}
               onClick={() => setLook({ background: b })}
               className={cn(
-                "edge relative w-40 shrink-0 snap-start overflow-hidden rounded-2xl bg-paper text-left shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 active:scale-95 md:w-auto",
-                look.background === b ? selected : "border-transparent",
+                "card-lux relative w-40 shrink-0 snap-start overflow-hidden text-left transition-[transform,box-shadow] duration-150 active:scale-[0.97] md:w-auto",
+                look.background === b ? selected : "hover:shadow-[0_0_0_1px_var(--fg)]",
               )}
             >
               <Image src={`/samples/backgrounds/${b}.jpg`} alt="" width={320} height={200} sizes="(max-width: 767px) 160px, 240px" className="aspect-[16/10] w-full object-cover" />
               <span className="block px-3 pt-2 text-[15px] font-semibold">{tb(b)}</span>
-              <span className="block px-3 pb-2 text-[13px] text-ink-soft">{b === "white" ? tb("whiteHint") : " "}</span>
+              <span className="block px-3 pb-2 text-[14px] text-ink-soft">{b === "white" ? tb("whiteHint") : " "}</span>
               {look.background === b ? (
                 <span className="anim-pop absolute top-2 right-2 flex size-8 items-center justify-center rounded-full bg-accent text-on-accent">
                   <Check className="size-5" aria-hidden />

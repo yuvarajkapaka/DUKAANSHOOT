@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AppHeader } from "@/components/app-chrome";
+import { SectionHead } from "@/components/brand/ornaments";
 import { useMarketQuery, useMarketState } from "@/components/market-state";
 import { HeartButton } from "@/components/market/heart-button";
 import { PhotoCarousel } from "@/components/market/photo-carousel";
@@ -85,7 +86,7 @@ export function ProductClient({ initial }: { initial?: Product }) {
       <main className="mx-auto max-w-6xl px-4 pb-24 md:pb-10 lg:px-6">
         {!p ? (
           <div className="space-y-3">
-            <div className="skeleton aspect-[4/5] rounded-[var(--radius-lux)]" />
+            <div className="skeleton aspect-[4/5] rounded-[10px]" />
             <div className="skeleton h-6 w-3/4 rounded" />
             <div className="skeleton h-8 w-1/3 rounded" />
           </div>
@@ -94,7 +95,7 @@ export function ProductClient({ initial }: { initial?: Product }) {
             <div className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start md:gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
             <div>
             {p.beforeImage ? (
-              <div className="edge mb-3 grid grid-cols-2 gap-1 rounded-full bg-paper p-1 shadow-soft lg:ml-[88px]" role="tablist">
+              <div className="mb-3 grid grid-cols-2 gap-1 rounded-full bg-ink/[0.06] p-1 lg:ml-[88px]" role="tablist">
                 {(["photos", "compare"] as const).map((k) => (
                   <button
                     key={k}
@@ -102,7 +103,7 @@ export function ProductClient({ initial }: { initial?: Product }) {
                     role="tab"
                     aria-selected={tab === k}
                     onClick={() => setTab(k)}
-                    className={cn("min-h-11 rounded-full text-[15px] font-semibold transition-all duration-300", tab === k ? "panel-night text-ivory shadow-[0_4px_12px_-6px_rgb(21_18_46/0.6)]" : "text-ink-soft hover:text-ink")}
+                    className={cn("min-h-11 rounded-full text-[15px] font-semibold transition-[background-color,color,box-shadow] duration-150", tab === k ? "bg-paper text-ink shadow-[var(--shadow-e1)]" : "text-ink-soft hover:text-ink")}
                   >
                     {k === "photos" ? tp("photos") : t("beforeAfter")}
                   </button>
@@ -118,16 +119,17 @@ export function ProductClient({ initial }: { initial?: Product }) {
 
             </div>
             <div className="md:sticky md:top-24">
-            <span className={cn(`tile tile-${p.category}`, "edge-gold mt-5 inline-block rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.14em] uppercase shadow-soft md:mt-0")}>
-              <span className="relative">{tcat(p.category)}</span>
-            </span>
-            <h1 className="anim-rise mt-2 font-display text-[1.75rem] leading-[1.02] md:text-4xl">{p.title}</h1>
+            <Link href={`/search?category=${p.category}`} className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-ink-soft hover:text-ink md:mt-0">
+              <span aria-hidden className={cn(`tile tile-${p.category}`, "size-2.5 rounded-full")} />
+              {tcat(p.category)}
+            </Link>
+            <h1 className="anim-rise display mt-2 text-[2.4rem] md:text-[3.2rem]">{p.title}</h1>
             <div className="anim-rise mt-3 flex flex-wrap items-center gap-2.5" style={{ animationDelay: "80ms" }}>
-              <span className="font-display text-[2rem] leading-none font-semibold tracking-[-0.02em] md:text-[2.5rem]">{rupees(p.pricePaise)}</span>
+              <span className="tag text-[1.6rem] md:text-[2rem]">{rupees(p.pricePaise)}</span>
               {off ? (
                 <>
-                  <span className="text-lg text-ink-soft line-through">{rupees(p.mrpPaise!)}</span>
-                  <span className="rounded-full bg-[linear-gradient(135deg,#1f9d57,#0f6b3a)] px-2.5 py-1 text-[12px] font-bold tracking-[0.06em] text-white shadow-[0_0_0_1px_rgb(255_255_255/0.3),0_6px_14px_-6px_rgb(0_0_0/0.5)]">{tm("off", { n: off })}</span>
+                  <span className="num text-lg text-ink-soft line-through">{rupees(p.mrpPaise!)}</span>
+                  <span className="text-[15px] font-bold text-leaf">{tm("off", { n: off })}</span>
                 </>
               ) : null}
             </div>
@@ -139,9 +141,8 @@ export function ProductClient({ initial }: { initial?: Product }) {
               </span>
             </p>
 
-            <section id="sizes" className="mt-5">
-              <h2 className="mb-2 font-display text-lg font-semibold tracking-[0.01em]">{t("sizes")}</h2>
-              <span aria-hidden className="rule-gold mb-3 block max-w-[120px]" />
+            <section id="sizes" className="mt-6 border-t border-line pt-4">
+              <h2 className="mb-3 text-[15px] font-semibold">{t("sizes")}</h2>
               <ChipGroup label={t("sizes")}>
                 {p.sizes.map((sz) => (
                   <Chip key={sz} selected={size === sz} onClick={() => setSize(sz)}>
@@ -164,8 +165,8 @@ export function ProductClient({ initial }: { initial?: Product }) {
             </div>
 
             {p.description ? (
-              <section className="mt-5">
-                <h2 className="mb-1 font-display text-lg font-semibold">{t("description")}</h2>
+              <section className="mt-6 border-t border-line pt-4">
+                <h2 className="mb-1.5 text-[15px] font-semibold">{t("description")}</h2>
                 <p className="leading-relaxed text-ink-soft">{p.description}</p>
               </section>
             ) : null}
@@ -177,13 +178,13 @@ export function ProductClient({ initial }: { initial?: Product }) {
                 <div className="mt-2 flex items-center gap-3">
                   <ShopLogo shop={s} size={52} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-display text-lg">{s.name}</p>
+                    <p className="truncate font-display text-xl leading-tight">{s.name}</p>
                     <p className="flex items-center gap-1 text-sm text-ink-soft">
                       <MapPin className="size-4" aria-hidden />
                       {s.city}
                     </p>
                   </div>
-                  <Button asChild variant="soft" size="sm">
+                  <Button asChild variant="outline" size="sm">
                     <Link href={`/shop/${s.slug}`}>
                       <Store aria-hidden />
                       {t("visitShop")}
@@ -191,7 +192,7 @@ export function ProductClient({ initial }: { initial?: Product }) {
                   </Button>
                 </div>
                 <p className="mt-3 flex items-center gap-2 text-[15px]">
-                  <Truck className="size-5 text-accent-strong" aria-hidden />
+                  <Truck className="size-5 text-ink-soft" aria-hidden />
                   {s.delivery === "both" ? t("both") : s.delivery === "pickup" ? t("pickup") : t("delivery")} · {t("cod")}
                 </p>
               </section>
@@ -201,8 +202,8 @@ export function ProductClient({ initial }: { initial?: Product }) {
             </div>
 
             {more.data && more.data.filter((x) => x.id !== p.id).length ? (
-              <section className="mt-7 lg:mt-12">
-                <h2 className="mb-3 text-2xl">{t("more")}</h2>
+              <section className="mt-12 lg:mt-16">
+                <SectionHead title={t("more")} />
                 <ProductGrid wide>
                   {more.data
                     .filter((x) => x.id !== p.id)
@@ -219,7 +220,7 @@ export function ProductClient({ initial }: { initial?: Product }) {
 
       {p ? (
         <div className="fixed-bar z-20 px-4 pb-2 md:hidden">
-          <div className="mx-auto grid max-w-xl grid-cols-2 gap-2 rounded-[22px] bg-cream p-2 shadow-warm">
+          <div className="mx-auto grid max-w-xl grid-cols-2 gap-2 rounded-[16px] bg-paper p-2 shadow-[0_0_0_1px_var(--hairline),var(--shadow-e3)]">
             <Button variant="whatsapp" onClick={whatsapp} className="px-3 text-[15px]">
               <WhatsAppIcon className="size-5" />
               {t("orderWhatsApp")}

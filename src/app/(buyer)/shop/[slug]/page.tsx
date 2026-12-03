@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import { AppHeader } from "@/components/app-chrome";
+import { SectionHead } from "@/components/brand/ornaments";
 import { useMarketQuery } from "@/components/market-state";
 import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/components/market/product-card";
 import { ShopLogo } from "@/components/market/shop-logo";
@@ -47,27 +48,33 @@ export default function ShopPage() {
   return (
     <>
       <AppHeader back={true} wide />
-      <main className="mx-auto max-w-6xl px-4">
+      <main className="mx-auto max-w-6xl px-4 pb-8 lg:px-6">
         {!s ? (
           <div className="skeleton h-44 rounded-[var(--radius-card)]" />
         ) : (
-          <section className="anim-rise relative overflow-hidden rounded-[var(--radius-card)] bg-paper p-5 shadow-soft">
-            <div className="absolute -top-16 -right-16 size-48 rounded-full bg-accent-soft" aria-hidden />
-            <div className="relative flex items-center gap-4">
-              <ShopLogo shop={s} size={72} className="rounded-3xl shadow-soft" />
+          // the shop's own front page: its name set like a signboard, no card around it
+          <section className="pt-2 md:flex md:items-end md:justify-between md:gap-8">
+            <div className="flex items-center gap-4 md:gap-5">
+              <ShopLogo shop={s} size={80} className="anim-pop" />
               <div className="min-w-0">
-                <h1 className="font-display text-2xl leading-tight">{s.name}</h1>
-                <p className="mt-1 flex items-center gap-1 text-ink-soft">
-                  <MapPin className="size-4" aria-hidden />
-                  {s.city}
-                </p>
-                <p className="flex items-center gap-1 text-sm text-ink-soft">
-                  <Truck className="size-4" aria-hidden />
-                  {s.delivery === "both" ? tp("both") : s.delivery === "pickup" ? tp("pickup") : tp("delivery")}
+                <h1 className="display line-mask text-[2.6rem] md:text-[3.6rem]">
+                  <span className="anim-line" style={{ animationDelay: "80ms" }}>
+                    {s.name}
+                  </span>
+                </h1>
+                <p className="anim-rise mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-ink-soft" style={{ animationDelay: "200ms" }}>
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="size-4" aria-hidden />
+                    {s.city}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Truck className="size-4" aria-hidden />
+                    {s.delivery === "both" ? tp("both") : s.delivery === "pickup" ? tp("pickup") : tp("delivery")}
+                  </span>
                 </p>
               </div>
             </div>
-            <div className="relative mt-4 grid grid-cols-2 gap-2">
+            <div className="anim-rise mt-5 grid grid-cols-2 gap-2 md:mt-0 md:w-[380px] md:shrink-0" style={{ animationDelay: "260ms" }}>
               <Button variant="whatsapp" size="sm" onClick={() => window.open(`https://wa.me/${s.whatsapp.replace(/\D/g, "")}`, "_blank", "noopener")}>
                 <WhatsAppIcon className="size-5" />
                 {t("chat")}
@@ -80,9 +87,7 @@ export default function ShopPage() {
           </section>
         )}
 
-        <h2 className="mt-6 mb-3 font-display text-xl">
-          {t("products")} {products.data ? <span className="text-base font-normal text-ink-soft">· {tm("products", { count: products.data.length })}</span> : null}
-        </h2>
+        <SectionHead className="mt-10" title={t("products")} eyebrow={products.data ? tm("products", { count: products.data.length }) : undefined} />
         {!products.data ? (
           <ProductGridSkeleton wide />
         ) : !products.data.length ? (

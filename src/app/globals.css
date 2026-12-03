@@ -3,73 +3,71 @@
 /* dark mode is a class on <html> (set before paint by an inline script) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* -------------------------------------------------------------------------
-   Design tokens. Utilities read CSS variables, so light/dark and the
-   seller (marigold) / buyer (rose) accents switch without re-rendering.
-   ------------------------------------------------------------------------- */
+/* =============================================================================
+   DUKAAN STUDIO
+   The interface is a photo studio: a neutral sweep of paper, black ink, thin
+   rules. The garments bring the colour. One brand colour (rani pink) marks
+   what you can act on; haldi yellow is kept for the hang-tag on a price.
+   No gradients, no glows, no ornaments. Hierarchy comes from type and rules.
+   ============================================================================= */
 :root {
-  /* paper & ink — warm ivory, deep indigo-black */
-  --bg: #faf4ea;
-  --bg-deep: #f3e9db;
+  /* paper & ink */
+  --bg: #f4f2ed;
+  --bg-deep: #eae7e0;
   --card: #ffffff;
-  --fg: #15122e;
-  --muted: #5b5676;
-  --line: #e7dcc9;
-  --hairline: rgb(21 18 46 / 0.09);
-  --s50: #fdf7ee;
-  --s100: #fbeeda;
-  --s200: #f6d7a8;
-  --s700: #a2590d;
-  --s800: #7a400a;
-  --skeleton: #f1e7da;
-  /* brass / gold — the "high class" metal used for hairlines, rules and foil text */
-  --gold: #c08a2e;
-  --gold-light: #e9c877;
-  --gold-soft: #f3e3c0;
-  --gold-deep: #8c5f16;
-  /* role accent — seller defaults */
-  --accent: #e8871e;
-  --accent-dark: #b8650f;
-  --accent-soft: #fbeeda;
-  --accent-strong: #a2590d;
-  --on-accent: #15122e;
-  --accent-glow: rgb(232 135 30 / 0.35);
+  --fg: #16140f;
+  --muted: #625e55;
+  --line: #dedad0;
+  --hairline: rgb(22 20 15 / 0.11);
+  --skeleton: #e8e5de;
+  /* neutral steps used by the older `saffron-*` utilities */
+  --s50: #f8f6f2;
+  --s100: #efece6;
+  --s200: #e2ded5;
+  --s700: #a10f4b;
+  --s800: #16140f;
+  /* haldi — the hang-tag yellow (kept under the old --gold names so nothing breaks) */
+  --gold: #9a6b00;
+  --gold-light: #f3b21b;
+  --gold-soft: #fdf1cf;
+  --gold-deep: #7a5500;
+  /* rani pink — the one colour that means "act here" */
+  --accent: #c8155e;
+  --accent-dark: #a10f4b;
+  --accent-soft: #fbe6ee;
+  --accent-strong: #a10f4b;
+  --on-accent: #ffffff;
+  --accent-glow: rgb(200 21 94 / 0.25);
+  /* the ink surface (brand panels, viewer chrome) */
+  --ink-surface: #16140f;
+  --on-ink: #f4f2ed;
   color-scheme: light;
 }
-[data-side="buyer"] {
-  --accent: #e11d48;
-  --accent-dark: #be123c;
-  --accent-soft: #ffe4e6;
-  --accent-strong: #be123c;
-  --on-accent: #ffffff;
-  --accent-glow: rgb(225 29 72 / 0.3);
-}
 .dark {
-  --bg: #0b0a18;
-  --bg-deep: #07060f;
-  --card: #15132b;
-  --fg: #f4f2ff;
-  --muted: #a7a3c8;
-  --line: #2a2748;
-  --hairline: rgb(255 255 255 / 0.1);
-  --s50: #1d1a2e;
-  --s100: #332414;
-  --s200: #55381c;
-  --s700: #f4b66a;
-  --s800: #f9d4a3;
-  --skeleton: #1e1b38;
-  --gold: #d9ab57;
-  --gold-light: #f0d08a;
-  --gold-soft: #332a18;
-  --gold-deep: #e9c877;
-  --accent-soft: #332414;
-  --accent-strong: #f4b66a;
+  --bg: #0f0e0c;
+  --bg-deep: #0a0908;
+  --card: #1a1916;
+  --fg: #f2efe8;
+  --muted: #a39e93;
+  --line: #2c2a26;
+  --hairline: rgb(255 255 255 / 0.09);
+  --skeleton: #22201c;
+  --s50: #1d1b18;
+  --s100: #24221e;
+  --s200: #34312b;
+  --s700: #f57aa8;
+  --s800: #f2efe8;
+  --gold: #f3b21b;
+  --gold-light: #f3b21b;
+  --gold-soft: #2e2510;
+  --gold-deep: #f6c453;
+  --accent: #d81b65;
+  --accent-dark: #b3134f;
+  --accent-soft: #3a1424;
+  --accent-strong: #f57aa8;
+  --ink-surface: #22201c;
+  --on-ink: #f2efe8;
   color-scheme: dark;
-}
-.dark[data-side="buyer"],
-.dark [data-side="buyer"] {
-  --accent-soft: #3b1724;
-  --accent-strong: #fb7185;
 }
 
 @theme inline {
@@ -84,14 +82,11 @@
   --color-ink: var(--fg);
   --color-ink-soft: var(--muted);
   --color-line: var(--line);
-  --color-night: #1e1b4b; /* always-dark surfaces (viewer, badges) */
+  --color-ink-surface: var(--ink-surface);
+  --color-on-ink: var(--on-ink);
   --color-saffron-50: var(--s50);
   --color-saffron-100: var(--s100);
   --color-saffron-200: var(--s200);
-  --color-saffron-300: #f4b66a;
-  --color-saffron-400: #ef9d3f;
-  --color-saffron-500: #e8871e;
-  --color-saffron-600: #b8650f;
   --color-saffron-700: var(--s700);
   --color-saffron-800: var(--s800);
   --color-accent: var(--accent);
@@ -99,21 +94,36 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-strong: var(--accent-strong);
   --color-on-accent: var(--on-accent);
-  --color-leaf: #16a34a;
-  --color-danger: #dc2626;
-  --color-info: #2563eb;
-  /* fixed brand colours: same in both themes (text on night panels, foil ink, the wishlist rose) */
-  --color-ivory: #fdf7ee;
-  --color-mist: #efe9ff;
-  --color-on-gold: #2b1d05;
-  --color-rose: #e11d48;
+}
+@theme {
+  /* always-dark surfaces: the photo viewer, scrims, badges over photos */
+  --color-night: #16140f;
+  --color-saffron-300: #f28cb3;
+  --color-saffron-400: #e04585;
+  --color-saffron-500: #c8155e;
+  --color-saffron-600: #a10f4b;
+  --color-leaf: #2f7a3f;
+  --color-danger: #c9361f;
+  --color-info: #2b4acb;
+  /* fixed brand colours, same in both themes */
+  --color-haldi: #f3b21b;
+  --color-ivory: #f8f6f2;
+  --color-mist: #e9e6df;
+  --color-on-gold: #16140f;
+  --color-rose: #c8155e;
   --color-whatsapp: #128c4b;
+  /* the dye palette — one flat colour per category */
+  --color-dye-sindoor: #c2381f;
+  --color-dye-neel: #263a8c;
+  --color-dye-kattha: #5a3b28;
+  --color-dye-haldi: #f3b21b;
+  --color-dye-mehendi: #4c6a2e;
+  --color-dye-rani: #c8155e;
 }
 
 /* ------------------------------------------------------------------ motion tokens
    The CSS twin of src/lib/motion.ts. Overriding Tailwind's ease-* and the default
-   transition curve means every `transition-*` utility in the app lands softly
-   instead of on the stock material curve. */
+   transition curve means every `transition-*` utility lands on the same curve. */
 @theme {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -131,17 +141,18 @@
   --dur-slow: 600ms;
 }
 
-/* ₹ only, from the phone's own font. Poppins/Noto keep ₹ in their Devanagari file,
-   so without this every English price would download a ~165 KB Hindi font. */
+/* ₹ only, from the phone's own font, so an English price never downloads a Hindi font */
 @font-face {
   font-family: "Rupee";
   src: local("Roboto"), local("Noto Sans"), local("Segoe UI"), local("Arial"), local("Helvetica Neue");
   unicode-range: U+20B9;
 }
 
-/* fluid type: text scales smoothly from a 360px phone to a 1920px screen */
+/* fluid type: scales smoothly from a 360px phone to a 1920px screen */
 @theme {
-  --text-sm: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  /* nothing a shopkeeper has to read is smaller than 14px; 13px is for badges and stamps */
+  --text-xs: 0.8125rem;
+  --text-sm: clamp(0.875rem, 0.86rem + 0.08vw, 0.9375rem);
   --text-base: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
   --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
   --text-xl: clamp(1.1875rem, 1.1rem + 0.4vw, 1.5rem);
@@ -151,27 +162,24 @@
 }
 
 @theme {
-  /* "Rangoli Grid · Atelier": generous radii, hairline edges, layered soft elevation.
-     The hard offset stamp survives only where it is a deliberate graphic accent. */
-  --radius-card: 22px;
-  --radius-btn: 16px;
-  --radius-lux: 28px;
+  /* tighter, tool-like radii: a card is a card, not a pill */
+  --radius-card: 14px;
+  --radius-btn: 12px;
+  --radius-lux: 18px;
 
-  /* elevation scale — layered, low-opacity, never muddy */
-  --shadow-e1: 0 1px 2px rgb(21 18 46 / 0.05), 0 2px 8px -2px rgb(21 18 46 / 0.07);
-  --shadow-e2: 0 1px 2px rgb(21 18 46 / 0.05), 0 10px 24px -8px rgb(21 18 46 / 0.16);
-  --shadow-e3: 0 2px 4px rgb(21 18 46 / 0.06), 0 24px 56px -18px rgb(21 18 46 / 0.3);
+  /* elevation is for things that float (sheets, menus, drawers) — cards sit on a rule */
+  --shadow-e1: 0 1px 2px rgb(22 20 15 / 0.06);
+  --shadow-e2: 0 1px 2px rgb(22 20 15 / 0.05), 0 8px 20px -10px rgb(22 20 15 / 0.18);
+  --shadow-e3: 0 2px 4px rgb(22 20 15 / 0.06), 0 22px 48px -20px rgb(22 20 15 / 0.32);
+  --shadow-soft: 0 0 0 1px var(--hairline);
+  --shadow-warm: 0 0 0 1px var(--hairline), 0 14px 32px -18px rgb(22 20 15 / 0.3);
+  --shadow-lift: 0 1px 2px rgb(22 20 15 / 0.14);
+  --shadow-stamp: 0 0 0 1.5px var(--fg), 4px 4px 0 0 var(--fg);
+  --shadow-gold: 0 0 0 1px var(--hairline);
 
-  /* legacy names, re-tuned: every existing card inherits the premium elevation */
-  --shadow-soft: 0 0 0 1px var(--hairline), 0 1px 2px rgb(21 18 46 / 0.04), 0 8px 20px -12px rgb(21 18 46 / 0.22);
-  --shadow-warm: 0 0 0 1px var(--hairline), 0 2px 4px rgb(21 18 46 / 0.05), 0 18px 40px -16px rgb(21 18 46 / 0.32);
-  --shadow-lift: 0 1px 2px rgb(21 18 46 / 0.08), 0 12px 26px -10px rgb(21 18 46 / 0.4);
-  --shadow-stamp: 0 0 0 1.5px var(--fg), 5px 5px 0 0 var(--fg);
-  --shadow-gold: 0 0 0 1px color-mix(in oklab, var(--gold) 55%, transparent), 0 14px 32px -14px color-mix(in oklab, var(--gold) 60%, transparent);
-
-  --font-sans: "Rupee", var(--font-brico), "Noto Sans Telugu", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Telugu", "Kohinoor Devanagari", system-ui, sans-serif;
-  --font-display: "Rupee", var(--font-fraunces), var(--font-brico), "Noto Sans Telugu", "Noto Sans Devanagari", "Nirmala UI", system-ui, serif;
-  --font-ui: "Rupee", var(--font-brico), system-ui, sans-serif;
+  --font-sans: "Rupee", var(--font-anek), var(--font-anek-te), var(--font-anek-hi), "Noto Sans Telugu", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-ui: var(--font-sans);
 }
 
 html {
@@ -179,43 +187,59 @@ html {
   text-size-adjust: 100%;
 }
 
-/* Slide-in page transitions briefly push content sideways; on phones that would
-   permanently widen the layout viewport (fixed bars end up off-screen).
-   `clip` (unlike `hidden`) doesn't break position: sticky. */
+/* page slides briefly push content sideways; `clip` (unlike `hidden`) keeps sticky working */
 html,
 body {
   overflow-x: clip;
 }
 
 .dark {
-  --shadow-soft: 0 0 0 1px var(--hairline), 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 24px -14px rgb(0 0 0 / 0.7);
-  --shadow-warm: 0 0 0 1px var(--hairline), 0 2px 6px rgb(0 0 0 / 0.45), 0 22px 48px -18px rgb(0 0 0 / 0.8);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 14px 30px -12px rgb(0 0 0 / 0.8);
+  --shadow-soft: 0 0 0 1px var(--hairline);
+  --shadow-warm: 0 0 0 1px var(--hairline), 0 18px 40px -18px rgb(0 0 0 / 0.8);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5);
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
   font-size: 16px;
+  font-weight: 440;
   line-height: 1.5;
   min-height: 100dvh;
   overscroll-behavior-y: none;
+  font-feature-settings: "kern", "liga";
 }
 
+/* Headlines: Anek pulled in to 80% width — the narrow, upright letters of a painted
+   shop board. Body copy stays at the natural width. */
 h1,
 h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 650;
-  font-variation-settings: "SOFT" 20, "WONK" 0;
-  letter-spacing: -0.015em;
+  font-weight: 680;
+  font-stretch: 80%;
+  letter-spacing: -0.018em;
 }
 h1,
 .font-display {
   text-wrap: balance;
 }
-/* UI chrome (nav, buttons, labels) stays on the grotesque — serif is for voice, not controls */
+/* the big voice: hero lines, splash, empty-state headlines */
+.display {
+  font-family: var(--font-display);
+  font-weight: 720;
+  font-stretch: 76%;
+  letter-spacing: -0.028em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+/* numbers that matter (prices, counts, credits): condensed and tabular so they line up */
+.num {
+  font-stretch: 84%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
 .font-ui,
 button,
 input,
@@ -226,22 +250,23 @@ nav {
   font-family: var(--font-ui);
 }
 /* Telugu / Devanagari: vowel signs sit above and below the letters, so the tight
-   Latin line-height and negative tracking would make lines collide. (Unlayered, so
-   this beats Tailwind's leading-* / tracking-* utilities.) */
-:is(:lang(te), :lang(hi)) :is(h1, h2, h3, .font-display) {
-  line-height: 1.32;
+   Latin leading and tracking would collide. Unlayered, so it beats utilities. */
+:is(:lang(te), :lang(hi)) :is(h1, h2, h3, .font-display, .display) {
+  line-height: 1.3;
   letter-spacing: 0;
 }
 
-/* in the base layer so utilities like `outline-none` (inputs inside a bordered box) can opt out */
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
   }
 }
 
-/* we draw our own clear (×) button in search boxes */
 input[type="search"]::-webkit-search-cancel-button {
   appearance: none;
 }
@@ -259,7 +284,7 @@ input[type="search"]::-webkit-search-cancel-button {
   scrollbar-width: none;
 }
 
-/* warm shimmer skeleton */
+/* skeleton: a quiet sweep, the same neutral as the studio paper */
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
@@ -275,16 +300,16 @@ input[type="search"]::-webkit-search-cancel-button {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(255 236 210 / 0.55), transparent);
-  animation: shimmer 1.4s infinite;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  animation: shimmer 1.4s var(--ease-in-out) infinite;
 }
 .dark .skeleton::after {
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.05), transparent);
 }
 
 /* ---------------------------------------------------------------- motion
-   Everything animates transform/opacity only (60fps on cheap phones).
-   CSS entry animations paint before JS loads (good LCP on 3G). */
+   transform / opacity / filter / clip-path only. CSS entrances paint before JS
+   loads, so above-the-fold content never waits for framer-motion. */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -300,42 +325,53 @@ input[type="search"]::-webkit-search-cancel-button {
   from {
     opacity: 0;
     transform: translateY(10px);
-    filter: blur(4px);
+    filter: blur(3px);
   }
 }
-/* page slides are transform-only: content counts as painted from the first frame (fast LCP) */
+/* a line of display type sliding up out of its own baseline (parent clips) */
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+/* a photograph uncovered from the bottom edge, like a print being pulled */
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
 @keyframes slideFromRight {
   from {
-    transform: translateX(28px);
+    transform: translateX(24px);
   }
 }
 @keyframes slideFromLeft {
   from {
-    transform: translateX(-28px);
+    transform: translateX(-24px);
   }
 }
 @keyframes pop {
   from {
     opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.9);
   }
 }
-@keyframes ripple {
-  to {
-    transform: scale(4);
+@keyframes pop-in {
+  from {
     opacity: 0;
+    transform: translateY(8px);
   }
 }
 @keyframes bounce-once {
   0%,
   100% {
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
-  35% {
-    transform: translateY(-5px) scale(1.12);
-  }
-  65% {
-    transform: translateY(1px) scale(0.96);
+  40% {
+    transform: translateY(-3px);
   }
 }
 @keyframes badge-bump {
@@ -343,33 +379,8 @@ input[type="search"]::-webkit-search-cancel-button {
   100% {
     transform: scale(1);
   }
-  40% {
-    transform: scale(1.45);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-}
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
-}
-@keyframes soft-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.18);
-    opacity: 0.7;
+  45% {
+    transform: scale(1.25);
   }
 }
 @keyframes draw {
@@ -377,28 +388,24 @@ input[type="search"]::-webkit-search-cancel-button {
     stroke-dashoffset: 0;
   }
 }
-/* a hairline drawing itself out from its origin */
 @keyframes draw-x {
   from {
     transform: scaleX(0);
-    opacity: 0;
   }
 }
-/* the active tab icon settles into its pill (tabs are tapped all day: tiny and quick) */
 @keyframes settle {
   from {
-    transform: translateY(-3px) scale(1.06);
+    transform: translateY(-2px);
   }
 }
-/* a ring that radiates out from a status dot — finite, never a forever-pulse */
 @keyframes ping {
   0% {
     transform: scale(1);
-    opacity: 0.7;
+    opacity: 0.6;
   }
   80%,
   100% {
-    transform: scale(2.6);
+    transform: scale(2.4);
     opacity: 0;
   }
 }
@@ -410,16 +417,26 @@ input[type="search"]::-webkit-search-cancel-button {
   animation: fadeIn var(--dur-normal) var(--ease-out) both;
 }
 .anim-pop {
-  animation: pop var(--dur-big) var(--ease-pop) both;
+  animation: pop var(--dur-normal) var(--ease-out) both;
+}
+.anim-pop-in {
+  animation: pop-in var(--dur-big) var(--ease-out) both;
+}
+.anim-line {
+  display: block;
+  animation: line-up var(--dur-slow) var(--ease-out) both;
+}
+.anim-wipe {
+  animation: wipe-up 0.8s var(--ease-out) both;
 }
 .anim-bounce {
-  animation: bounce-once 0.45s var(--ease-out);
+  animation: bounce-once 0.35s var(--ease-out);
 }
 .anim-settle {
-  animation: settle var(--dur-normal) var(--ease-out);
+  animation: settle var(--dur-fast) var(--ease-out);
 }
 .anim-bump {
-  animation: badge-bump 0.45s var(--ease-out);
+  animation: badge-bump 0.32s var(--ease-out);
 }
 .anim-draw-x {
   transform-origin: left center;
@@ -428,36 +445,66 @@ input[type="search"]::-webkit-search-cancel-button {
 .anim-draw-x-center {
   animation: draw-x var(--dur-slow) var(--ease-out) both;
 }
-/* a live-status dot: three rings, then it rests */
+/* the empty-state hang-tag: one swing from its thread, then still */
+@keyframes tag-swing {
+  0% {
+    transform: rotate(-16deg);
+  }
+  45% {
+    transform: rotate(9deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.empty-tag {
+  transform-box: view-box;
+  transform-origin: 98px 66px;
+  animation: tag-swing 1.1s var(--ease-out) 0.25s both;
+}
+[data-nav="tab"] .empty-tag {
+  animation: none;
+}
 .anim-ping {
-  animation: ping 1.6s var(--ease-out) 3;
+  animation: ping 1.6s var(--ease-out) 2;
+}
+/* the mask a .anim-line slides out of */
+.line-mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
 }
 
-/* page transitions: forward slides in from the right, back from the left */
-/* fill-mode "backwards" (not "both"): once the slide ends no transform remains, otherwise
-   every position:fixed bar inside the page would be positioned against the page instead of the screen */
+/* page transitions: forward slides in from the right, back from the left.
+   fill-mode `backwards` so no transform lingers to trap position:fixed bars. */
 .page-enter {
   animation: slideFromRight var(--dur-normal) var(--ease-out) backwards;
 }
 [data-nav="back"] .page-enter {
   animation-name: slideFromLeft;
 }
-
-/* staggered lists that are on screen at load: set --i on each child.
-   (Lists further down the page use <RevealGroup> so they wait to be seen.) */
-.stagger > * {
-  animation: pop-in var(--dur-big) var(--ease-out) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 45ms);
+/* switching between the main tabs: no slide and no entrance choreography — the
+   screen is simply there (see NavEffects; framer reveals check useTabEntry) */
+[data-nav="tab"] :is(.page-enter, .anim-rise, .anim-line, .anim-wipe, .anim-pop-in, .anim-fade, .anim-draw-x, .stagger > *) {
+  animation: none;
 }
 
-.ripple {
-  position: absolute;
-  border-radius: 9999px;
-  background: currentColor;
-  opacity: 0.25;
-  transform: scale(0);
-  pointer-events: none;
-  animation: ripple 0.5s ease-out forwards;
+/* staggered lists already on screen at load: set --i on each child */
+.stagger > * {
+  animation: pop-in var(--dur-big) var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 40ms);
+}
+
+/* press feedback for anything tappable that isn't a <Button> */
+.press {
+  transition: transform 160ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
 }
 
 /* product shared-element transition (View Transitions API) */
@@ -466,9 +513,7 @@ input[type="search"]::-webkit-search-cancel-button {
   animation-timing-function: var(--ease-out);
 }
 
-/* Reduced motion: every animation jumps to its end state. Iteration count matters:
-   an infinite loop squeezed to 0.01ms would repaint at a random frame every tick
-   (a spinning mandala becomes a jittering one), so loops are capped at one pass. */
+/* Reduced motion: every animation jumps to its end state; loops get one pass. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -497,8 +542,7 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* ------------------------------------------------------------ responsive shell
    --nav-left   : width of the left rail / sidebar (0 on phones, and on desktop for buyers)
-   --nav-bottom : height of the bottom tab bar (phones only)
-   Fixed action bars use them so they never sit under the navigation. */
+   --nav-bottom : height of the bottom tab bar (phones only) */
 :root {
   --nav-left: 0px;
   --nav-bottom: calc(64px + max(12px, env(safe-area-inset-bottom)));
@@ -546,447 +590,284 @@ input[type="search"]::-webkit-search-cancel-button {
     top: 50%;
     transform: translateY(-50%);
     white-space: nowrap;
-    background: #1e1b4b;
-    color: #fff;
+    background: #16140f;
+    color: #f4f2ed;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 560;
     padding: 6px 10px;
-    border-radius: 10px;
+    border-radius: 8px;
     pointer-events: none;
     z-index: 60;
-    animation: fadeIn 0.15s ease-out both;
+    animation: fadeIn 0.15s var(--ease-out) both;
   }
 }
 
-/* landscape phones: keep sticky bars compact */
 @media (orientation: landscape) and (max-height: 500px) {
   :root {
     --nav-bottom: calc(52px + env(safe-area-inset-bottom));
   }
 }
 
-/* ============================================================ Rangoli Grid · Atelier
-   The graphic layer: paper texture, woven patterns, jaali lattice, gold foil,
-   glass chrome and the colour-block tiles. All decoration is pure CSS/SVG —
-   no extra image requests, and every piece has a dark-mode answer.
-   ================================================================================ */
-:root {
-  --tile-marigold: #e8871e;
-  --tile-indigo: #1e1b4b;
-  --tile-teal: #0f766e;
-  --tile-butter: #fde68a;
-  --tile-rose: #be123c;
-  --tile-plum: #4c1d95;
-}
-
-/* The kit lives in the `components` cascade layer so Tailwind utilities on the same
-   element win, as they should. (Unlayered, `.card-lux { position: relative }` beat
-   `absolute` — the Category dropdown dropped into the header's flow and stretched
-   the whole navbar — and `opacity-*` / `bg-*` overrides on Jaali, the wishlist heart
-   and friends were silently ignored.) */
+/* ============================================================== the studio kit
+   Lives in the `components` layer so Tailwind utilities on the same element win.
+   (Unlayered, `.card-lux { position: relative }` once beat `absolute` and
+   stretched the navbar.) Class names from the previous system are kept and
+   re-drawn here, so every screen inherits the new language. */
 @layer components {
-
-/* ---------------------------------------------------------------- 1. textures */
-
-/* fine paper grain — a tiled SVG turbulence, ~1 KB, sits over flat colour so large
-   surfaces stop looking like plastic */
-.bg-grain::before,
-.grain-layer {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.4;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-}
-.bg-grain {
-  position: relative;
-  isolation: isolate;
-}
-.dark .bg-grain::before,
-.dark .grain-layer {
-  mix-blend-mode: overlay;
-  opacity: 0.22;
-}
-
-/* the whole page gets the faintest warm tooth */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* jaali: the pierced-screen lattice of a haveli window, drawn with two gradients */
-.bg-jaali {
-  background-image:
-    repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 22px);
-  opacity: 0.14;
-}
-
-/* handloom weave — fine warp and weft */
-.bg-weave {
-  background-image:
-    repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 6px),
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 6px);
-  opacity: 0.1;
-}
-
-/* rangoli dot grid (kolam) */
-.bg-kolam {
-  background-image: radial-gradient(currentColor 1.5px, transparent 1.6px);
-  background-size: 18px 18px;
-  opacity: 0.18;
-}
-
-/* soft aurora mesh for hero panels */
-.bg-mesh {
-  background-image:
-    radial-gradient(42% 55% at 12% 18%, color-mix(in oklab, var(--accent) 45%, transparent) 0%, transparent 70%),
-    radial-gradient(38% 48% at 88% 12%, color-mix(in oklab, var(--tile-rose) 50%, transparent) 0%, transparent 72%),
-    radial-gradient(52% 60% at 72% 92%, color-mix(in oklab, var(--tile-plum) 55%, transparent) 0%, transparent 70%);
-}
-
-/* ---------------------------------------------------------------- 2. gold */
-
-/* foil wordmark / numerals — a brushed metal gradient, legible in both themes */
-.text-foil {
-  background-image: linear-gradient(100deg, var(--gold-deep) 0%, var(--gold-light) 28%, #fff7e2 46%, var(--gold) 64%, var(--gold-deep) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-.dark .text-foil {
-  background-image: linear-gradient(100deg, var(--gold) 0%, var(--gold-light) 30%, #fffaf0 50%, var(--gold-light) 70%, var(--gold) 100%);
-}
-
-/* hairline edges — the single thin rule that does the work two black pixels used to */
-.edge {
-  border: 1px solid var(--hairline);
-}
-.edge-strong {
-  border: 1.5px solid color-mix(in oklab, var(--fg) 24%, transparent);
-}
-.edge-gold {
-  border: 1px solid color-mix(in oklab, var(--gold) 42%, transparent);
-}
-/* a gold rule that fades at both ends — our section divider */
-.rule-gold {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold) 70%, transparent) 20%, color-mix(in oklab, var(--gold) 70%, transparent) 80%, transparent);
-}
-
-/* the editorial eyebrow label above headings (see <Eyebrow> / <SectionHead>) */
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-}
-
-/* ---------------------------------------------------------------- 3. surfaces */
-
-/* the premium card: paper, hairline, layered lift, and a 1px inner highlight on top */
-.card-lux {
-  position: relative;
-  border-radius: var(--radius-lux);
-  background: var(--card);
-  box-shadow:
-    0 0 0 1px var(--hairline),
-    inset 0 1px 0 0 rgb(255 255 255 / 0.7),
-    var(--shadow-e2);
-}
-.dark .card-lux {
-  box-shadow:
-    0 0 0 1px var(--hairline),
-    inset 0 1px 0 0 rgb(255 255 255 / 0.06),
-    var(--shadow-e2);
-}
-
-/* Frosted chrome for sticky headers and bars.
-   A backdrop blur is the most expensive thing on this page: it re-filters
-   everything behind the bar on every scrolled frame. Phones get an opaque bar
-   instead (measured: ~25% less compositing work per frame, and nothing is lost
-   visually at that width), and so does anyone who asks for reduced transparency.
-   The blur switches on from the tablet breakpoint up. */
-.glass {
-  background: var(--bg);
-}
-.glass-paper {
-  background: var(--card);
-}
-@media (min-width: 768px) {
-  @supports (backdrop-filter: blur(1px)) {
-    .glass {
-      background: color-mix(in oklab, var(--bg) 78%, transparent);
-      backdrop-filter: blur(18px) saturate(1.6);
-    }
-    .glass-paper {
-      background: color-mix(in oklab, var(--card) 82%, transparent);
-      backdrop-filter: blur(18px) saturate(1.6);
-    }
+  /* ---------------------------------------------------------- rules & edges */
+  .edge {
+    border: 1px solid var(--hairline);
   }
-}
-@media (prefers-reduced-transparency: reduce) {
+  .edge-strong {
+    border: 1px solid color-mix(in oklab, var(--fg) 28%, transparent);
+  }
+  .edge-gold {
+    border: 1px solid var(--hairline);
+  }
+  /* the hairline divider */
+  .rule-gold,
+  .rule {
+    display: block;
+    height: 1px;
+    background: var(--line);
+  }
+  /* the heavy rule that opens a section — a ledger line, not decoration */
+  .rule-ink {
+    display: block;
+    height: 2px;
+    background: var(--fg);
+  }
+
+  /* small label above a heading */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  /* ---------------------------------------------------------- surfaces */
+  .card-lux,
+  .card {
+    position: relative;
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+  /* the ink surface: brand panels, selected chips, the always-dark tool areas */
+  .panel-night,
+  .panel-ink {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ink-surface);
+    color: var(--on-ink);
+  }
+
+  /* sticky chrome: opaque on phones (a backdrop blur re-filters the page every
+     scrolled frame), frosted from tablets up */
   .glass {
     background: var(--bg);
-    backdrop-filter: none;
   }
   .glass-paper {
     background: var(--card);
-    backdrop-filter: none;
   }
-}
+  @media (min-width: 768px) {
+    @supports (backdrop-filter: blur(1px)) {
+      .glass {
+        background: color-mix(in oklab, var(--bg) 86%, transparent);
+        backdrop-filter: blur(16px) saturate(1.4);
+      }
+      .glass-paper {
+        background: color-mix(in oklab, var(--card) 88%, transparent);
+        backdrop-filter: blur(16px) saturate(1.4);
+      }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background: var(--bg);
+      backdrop-filter: none;
+    }
+    .glass-paper {
+      background: var(--card);
+      backdrop-filter: none;
+    }
+  }
+  .chrome-edge {
+    box-shadow: 0 1px 0 0 var(--hairline);
+  }
 
-/* bottom hairline instead of a 2px ink slab */
-.chrome-edge {
-  box-shadow: 0 1px 0 0 var(--hairline), 0 8px 24px -20px rgb(21 18 46 / 0.5);
-}
+  /* ---------------------------------------------------------- colour */
+  .text-foil {
+    color: inherit;
+  }
+  /* haldi: the hang-tag yellow, for small highlights only */
+  .bg-foil {
+    background-color: #f3b21b;
+  }
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
 
-/* deep indigo "night" panel used by hero / brand surfaces */
-.panel-night {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 130% at 85% -10%, #3b2a66 0%, transparent 55%),
-    radial-gradient(90% 120% at 0% 110%, #5a1733 0%, transparent 60%),
-    linear-gradient(160deg, #1b1740 0%, #130f2c 55%, #0d0a1f 100%);
-  color: #fdf7ee;
-}
+  /* ---------------------------------------------------------- the hang tag
+     A price on a garment in an Indian shop hangs from a punched card tag. The
+     hole is a real hole (a mask), so the photo shows through it. */
+  .sticker,
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2em 0.6em 0.2em 1.15em;
+    background: #f3b21b;
+    color: #16140f;
+    font-weight: 700;
+    font-stretch: 84%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    border-radius: 0 4px 4px 0;
+    clip-path: polygon(0.55em 0, 100% 0, 100% 100%, 0.55em 100%, 0 50%);
+    -webkit-mask: radial-gradient(circle 0.17em at 0.62em 50%, transparent 98%, #000 100%);
+    mask: radial-gradient(circle 0.17em at 0.62em 50%, transparent 98%, #000 100%);
+  }
+  .tag-ink {
+    background: #16140f;
+    color: #f4f2ed;
+  }
 
-/* ---------------------------------------------------------------- 4. motion */
+  /* ---------------------------------------------------------- category dyes */
+  .tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .tile-sarees {
+    background: #c2381f;
+    color: #fff;
+  }
+  .tile-kurtas {
+    background: #263a8c;
+    color: #fff;
+  }
+  .tile-men {
+    background: #5a3b28;
+    color: #fff;
+  }
+  .tile-kids {
+    background: #f3b21b;
+    color: #16140f;
+  }
+  .tile-lehengas {
+    background: #4c6a2e;
+    color: #fff;
+  }
+  .tile-jewellery {
+    background: #c8155e;
+    color: #fff;
+  }
+  .bg-butter-tile {
+    background: var(--bg-deep);
+  }
 
-/* a slow specular sweep across hero panels and foil buttons */
-@keyframes sheen {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
+  @media (hover: hover) {
+    .tile-hover {
+      transition: transform var(--dur-normal) var(--ease-out);
+    }
+    .tile-hover:hover {
+      transform: translateY(-2px);
+    }
   }
-  100% {
-    transform: translateX(260%) skewX(-18deg);
-  }
-}
-.sheen {
-  position: relative;
-  overflow: hidden;
-}
-/* One glint when the surface first appears, and another each time it is hovered.
-   (It used to sweep forever every 6.5s; a CTA that keeps flashing stops reading as premium.) */
-.sheen::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 28%;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
-  animation: sheen 1.4s var(--ease-in-out) 0.9s 1 both;
-}
-@keyframes sheen-again {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  100% {
-    transform: translateX(260%) skewX(-18deg);
-  }
-}
-@media (hover: hover) {
-  .sheen:hover::after,
-  .group:hover > .sheen::after {
-    animation: sheen-again 0.9s var(--ease-in-out) both;
-  }
-}
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(1deg);
-  }
-}
-.float-slow {
-  animation: float-slow 7s var(--ease-in-out) infinite;
-}
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94) translateY(8px);
-  }
-}
-@keyframes tick {
-  0%,
-  100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(2deg);
-  }
-}
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.anim-pop-in {
-  animation: pop-in var(--dur-slow) var(--ease-out) both;
-}
-.spin-slow {
-  animation: spin-slow 42s linear infinite;
-}
 
-/* ---------------------------------------------------------------- 5. price tag */
+  /* photos are cut square-ish, not arched */
+  .arch,
+  .arch-soft {
+    border-radius: 10px;
+  }
 
-/* the sticker is now a gold foil tag: thin metal rule, brushed face, soft drop */
-.sticker {
-  display: inline-block;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #fff3d4 0%, var(--gold-light) 40%, var(--gold) 100%);
-  color: #2b1d05;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold-deep) 45%, transparent), 0 6px 14px -6px rgb(21 18 46 / 0.45);
-  transform: rotate(-3deg);
-}
-.sticker-tick {
-  animation: tick 3.2s var(--ease-in-out) 1s infinite;
-}
-
-/* the foil face shared by price tags, active nav pills, CTAs and badges */
-.bg-foil {
-  background-image: linear-gradient(135deg, #fff3d4, #e9c877 45%, #c08a2e);
-}
-
-/* ---------------------------------------------------------------- 6. tiles */
-
-@media (hover: hover) {
-  .tile-hover {
+  /* ---------------------------------------------------------- forms & docks */
+  /* every text input, select and textarea */
+  .field {
+    min-height: 48px;
+    width: 100%;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 0 14px;
+    font-size: 17px;
+    font-weight: 440;
+    color: var(--fg);
+    outline: none;
     transition:
-      transform var(--dur-big) var(--ease-out),
-      box-shadow var(--dur-big) var(--ease-out);
+      border-color var(--dur-micro) var(--ease-out),
+      box-shadow var(--dur-micro) var(--ease-out);
   }
-  .tile-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-e3);
+  textarea.field {
+    padding-block: 12px;
+    line-height: 1.45;
   }
-  /* the price tag straightens and lifts while its card is hovered — a transition, so it
-     eases back the moment the pointer leaves instead of snapping mid-wiggle */
-  .sticker-hover {
-    transition: transform var(--dur-normal) var(--ease-pop);
+  .field::placeholder {
+    color: var(--muted);
   }
-  .group:hover .sticker-hover {
-    transform: rotate(0deg) scale(1.07);
+  .field:focus {
+    border-color: var(--fg);
+    box-shadow: 0 0 0 1px var(--fg);
   }
-}
+  /* the floating action bar pinned above the tab bar (cart, product, gallery, results) */
+  .dock {
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--hairline),
+      var(--shadow-e3);
+  }
+  /* a choice that is on: one rule everywhere — a 2px ink frame */
+  .is-selected {
+    box-shadow: 0 0 0 2px var(--fg);
+  }
+  /* − n + quantity stepper */
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
 
-/* category tiles: each a two-stop gradient with a darker foot, so text always holds */
-.tile {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.tile-sarees {
-  background: linear-gradient(150deg, #f2a243 0%, #e8871e 48%, #c06a10 100%);
-  color: #2a1a05;
-}
-.tile-kurtas {
-  background: linear-gradient(150deg, #332b6b 0%, #1e1b4b 52%, #130f2e 100%);
-  color: #fdf1dc;
-}
-.tile-men {
-  background: linear-gradient(150deg, #ffffff 0%, #f7efe2 100%);
-  color: #15122e;
-}
-.tile-kids {
-  background: linear-gradient(150deg, #ffeeb0 0%, #fbd96b 55%, #e7bc3f 100%);
-  color: #2a1f05;
-}
-.tile-lehengas {
-  background: linear-gradient(150deg, #15867c 0%, #0f766e 50%, #084f49 100%);
-  color: #ecfdf8;
-}
-.tile-jewellery {
-  background: linear-gradient(150deg, #d42a52 0%, #be123c 50%, #87082a 100%);
-  color: #fff1f3;
-}
-.dark .tile-men {
-  background: linear-gradient(150deg, #1d1a38 0%, #15132b 100%);
-  color: var(--fg);
-}
-.dark .tile-kids {
-  background: linear-gradient(150deg, #5b4a14 0%, #3e3210 100%);
-  color: #ffeeb0;
-}
-
-/* every tile carries a faint woven texture + a top sheen, added once, here */
-.tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 18px),
-    repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 18px);
-  opacity: 0.07;
-}
-.tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), transparent 45%);
-}
-
-.bg-butter-tile {
-  background: linear-gradient(150deg, #fff6d8 0%, #ffeeb4 100%);
-}
-.dark .bg-butter-tile {
-  background: linear-gradient(150deg, #1d1a38 0%, #15132b 100%);
-}
-
-/* ---------------------------------------------------------------- 7. shapes */
-
-/* Mughal arch — frames photos on brand surfaces */
-.arch {
-  border-radius: 50% 50% 14px 14px / 34% 34% 4% 4%;
-}
-.arch-soft {
-  border-radius: 46% 46% 20px 20px / 26% 26% 5% 5%;
-}
-
+  /* underline that draws in from the left on hover (links in running text, "See all") */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-normal) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .link-draw:hover {
+      background-size: 100% 1.5px;
+    }
+  }
 } /* end @layer components */
 
-/* the desktop marketplace navbar: paper chrome, frosted where it is affordable.
-   Deliberately unlayered: at desktop width it must beat the header's `bg-cream`
-   utility and the `.glass` it shares the element with.
-   (A `lg:` prefix cannot be used on a hand-written class — Tailwind only builds
-   variants for its own utilities — so the breakpoint lives here.) */
+/* the desktop marketplace navbar: deliberately unlayered so it beats `bg-cream` */
 @media (min-width: 1024px) {
   .chrome-buyer {
-    background: var(--card);
-    box-shadow: 0 1px 0 0 var(--hairline), 0 8px 24px -20px rgb(21 18 46 / 0.5);
+    background: var(--bg);
+    box-shadow: 0 1px 0 0 var(--hairline);
   }
   @supports (backdrop-filter: blur(1px)) {
     .chrome-buyer {
-      background: color-mix(in oklab, var(--card) 82%, transparent);
-      backdrop-filter: blur(18px) saturate(1.6);
+      background: color-mix(in oklab, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px) saturate(1.4);
     }
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   .chrome-buyer {
-    background: var(--card);
+    background: var(--bg);
     backdrop-filter: none;
   }
 }

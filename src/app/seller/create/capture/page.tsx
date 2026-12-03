@@ -112,7 +112,7 @@ function MobileCapture() {
             <motion.div key="pick" variants={enter} initial="hidden" animate="show" exit="exit">
               {/* tips */}
               <div className="mt-4 rounded-[var(--radius-card)] bg-night p-4 text-white">
-                <p className="text-[15px] font-semibold text-saffron-300">{t("tipsTitle")}</p>
+                <p className="text-[15px] font-semibold text-haldi">{t("tipsTitle")}</p>
                 <ul className="mt-2 grid gap-2">
                   {[
                     { icon: Layers, text: t("tipFlat") },
@@ -121,7 +121,7 @@ function MobileCapture() {
                   ].map(({ icon: Icon, text }, i) => (
                     <motion.li key={text} variants={enter} initial="hidden" animate="show" custom={0.12 + i * 0.08} className="flex items-center gap-3 text-lg">
                       <span className="flex size-9 items-center justify-center rounded-full bg-white/10">
-                        <Icon className="size-5 text-saffron-300" aria-hidden />
+                        <Icon className="size-5 text-haldi" aria-hidden />
                       </span>
                       {text}
                     </motion.li>
@@ -200,7 +200,7 @@ function MobileCapture() {
               <p className="mt-1 text-ink-soft">{t("weThinkHint")}</p>
               <div className="mt-4 flex gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={result.preview} alt="" className="aspect-[4/5] w-32 shrink-0 rounded-2xl object-cover shadow-soft" />
+                <img src={result.preview} alt="" className="aspect-[4/5] w-32 shrink-0 rounded-[var(--radius-card)] object-cover shadow-soft" />
                 <ChipGroup label={t("weThink")}>
                   {GARMENT_TYPES.map((g) => (
                     <Chip key={g} selected={type === g} onClick={() => setType(g)}>

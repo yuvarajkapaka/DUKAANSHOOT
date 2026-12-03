@@ -37,9 +37,9 @@ export function StatusTimeline({ order }: { order: Order }) {
         return (
           <li key={s} className="relative flex gap-4 pb-6 last:pb-0" aria-current={current ? "step" : undefined}>
             {i < steps.length - 1 ? (
-              <span className="absolute top-12 left-[23px] h-[calc(100%-48px)] w-1 overflow-hidden rounded-full bg-line" aria-hidden>
+              <span className="absolute top-12 left-[23px] h-[calc(100%-48px)] w-0.5 overflow-hidden bg-line" aria-hidden>
                 <motion.span
-                  className="block w-full origin-top rounded-full bg-accent"
+                  className="block w-full origin-top bg-ink"
                   style={{ height: "100%" }}
                   initial={{ scaleY: 0 }}
                   animate={{ scaleY: i < reached ? 1 : 0 }}
@@ -51,12 +51,11 @@ export function StatusTimeline({ order }: { order: Order }) {
               {/* where the order is now: a soft halo, and three rings when the step is first shown */}
               {current ? (
                 <>
-                  <span className="absolute -inset-1 rounded-full bg-accent/15" aria-hidden />
-                  <span className="anim-ping absolute inset-0 rounded-full bg-accent/35" style={{ animationDelay: `${i * 0.3 + 0.4}s` }} aria-hidden />
+                  <span className="anim-ping absolute inset-0 rounded-full bg-accent/30" style={{ animationDelay: `${i * 0.3 + 0.4}s` }} aria-hidden />
                 </>
               ) : null}
               <motion.span
-                className={cn("relative flex size-12 items-center justify-center rounded-full border-2", done ? "border-accent bg-accent text-on-accent" : "border-line bg-paper text-ink-soft")}
+                className={cn("relative flex size-12 items-center justify-center rounded-full", current ? "bg-accent text-on-accent" : done ? "bg-ink text-cream" : "bg-paper text-ink-soft shadow-[inset_0_0_0_1.5px_var(--line)]")}
                 initial={{ scale: 0.7, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ ...spring.pop, delay: i * 0.3 }}
@@ -72,7 +71,7 @@ export function StatusTimeline({ order }: { order: Order }) {
         );
       })}
       {stopped ? (
-        <li className="anim-rise mt-2 flex gap-4 rounded-2xl bg-red-50 p-3 text-danger dark:bg-red-950/40">
+        <li className="anim-rise mt-2 flex gap-4 rounded-[var(--radius-card)] bg-danger/10 p-3 text-danger">
           <XCircle className="size-6 shrink-0" aria-hidden />
           <div>
             <p className="font-semibold">{t(order.status)}</p>

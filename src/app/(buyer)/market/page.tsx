@@ -1,11 +1,11 @@
 "use client";
-import { ArrowRight, MapPin, Search } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/app-chrome";
-import { GoldRule, Grain, Jaali, Paisley, RangoliMotif, SectionHead, TempleBorder, Zari } from "@/components/brand/ornaments";
+import { SectionHead } from "@/components/brand/ornaments";
 import { useMarketQuery } from "@/components/market-state";
 import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/components/market/product-card";
 import { ShopLogo } from "@/components/market/shop-logo";
@@ -19,10 +19,19 @@ import { cn } from "@/lib/utils";
 
 const CITY_KEY = "ds_city";
 
+/** a photograph for each category — the shop window */
+const CATEGORY_PHOTO: Record<string, string> = {
+  sarees: "p-red-kanjivaram-2",
+  kurtas: "p-pink-kurti-1",
+  men: "p-black-kurta-1",
+  kids: "p-kids-yellow-frock-1",
+  lehengas: "p-peach-lehenga-1",
+  jewellery: "p-maroon-bridal-2",
+};
+
 export default function MarketHome() {
   const t = useTranslations("market");
   const tc = useTranslations("categories");
-  const tcm = useTranslations("common");
   const { market, profile } = useSession();
   const [city, setCity] = useState<string | null>(null);
   const [cityOpen, setCityOpen] = useState(false);
@@ -54,9 +63,9 @@ export default function MarketHome() {
           await new Promise((r) => setTimeout(r, 500));
         }}
       >
-        <main className="mx-auto max-w-[1440px] px-4 lg:px-6 lg:pt-4">
+        <main className="mx-auto max-w-[1440px] px-4 pb-6 lg:px-6 lg:pt-2">
           {profile?.role === "seller" ? (
-            <Link href="/seller" className="anim-rise edge-gold mb-3 flex min-h-12 items-center justify-between gap-2 rounded-full bg-gold-soft px-4 py-2 text-[15px] font-semibold text-gold-deep">
+            <Link href="/seller" className="anim-rise mb-4 flex min-h-12 items-center justify-between gap-2 rounded-[var(--radius-btn)] bg-ink px-4 py-2 text-[15px] font-semibold text-cream">
               {t("sellerView")}
               <span className="inline-flex items-center gap-1 whitespace-nowrap">
                 {t("backToShop")}
@@ -65,119 +74,69 @@ export default function MarketHome() {
             </Link>
           ) : null}
 
-          <div className="anim-rise pt-1">
-            <p className="eyebrow">
-              <Zari className="size-2.5" />
-              {tcm("appName")}
-            </p>
-            <h1 className="mt-1 font-display text-[1.9rem] leading-tight md:text-4xl">{t("hello", { name: profile?.name ? `, ${profile.name.split(" ")[0]}` : "" })}</h1>
-          </div>
-
-          {/* search bar (phones; tablets/desktops have it in the header) */}
-          <Link
-            href="/search?focus=1"
-            className="anim-rise edge mt-3 flex min-h-14 items-center gap-3 rounded-full bg-paper px-5 font-medium text-ink-soft shadow-soft transition-transform active:scale-[0.98] md:hidden"
-            style={{ animationDelay: "60ms" }}
-          >
-            <Search className="size-5 text-gold-deep" aria-hidden />
-            {t("searchPlaceholder")}
-          </Link>
-
-          {/* hero: an editorial night panel — jaali screen, brass temple border,
-              aurora mesh and arch-framed photographs */}
-          <section className="anim-pop-in panel-night relative mt-5 flex min-h-52 rounded-[var(--radius-lux)] p-6 shadow-warm md:min-h-72 md:p-10 lg:p-12">
-            <span aria-hidden className="bg-mesh pointer-events-none absolute inset-0 opacity-60 blur-[40px]" />
-            <Jaali className="text-gold-light opacity-[0.1]" />
-            <RangoliMotif className="spin-slow pointer-events-none absolute -top-16 -left-20 size-72 text-gold-light opacity-[0.1]" />
-            <Paisley className="pointer-events-none absolute right-6 bottom-4 size-28 text-gold-light opacity-[0.14] md:size-40" />
-            <Grain />
-            <TempleBorder className="absolute inset-x-0 top-0 h-1.5 text-gold opacity-60" />
-
-            <div className="relative z-10 flex max-w-[58%] flex-col items-start justify-between gap-4 md:max-w-[52%]">
-              <div>
-                <p className="anim-rise eyebrow text-gold-light/90" style={{ animationDelay: "180ms" }}>
-                  <Zari className="size-2.5" />
-                  {t("shopsNear")}
-                </p>
-                <p className="anim-rise mt-2.5 font-display text-[2rem] leading-[1.02] font-semibold text-ivory md:text-[3.25rem]" style={{ animationDelay: "260ms" }}>
-                  {t("heroTitle")}
-                </p>
-                <GoldRule className="anim-draw-x mt-4 max-w-[220px]" diamond={false} style={{ animationDelay: "420ms" }} />
-                <p className="anim-rise mt-4 max-w-sm text-[15px] text-mist/75 md:text-lg" style={{ animationDelay: "480ms" }}>
-                  {t("heroBody")}
-                </p>
-              </div>
-              <Link
-                href="/search?sort=new"
-                style={{ animationDelay: "560ms" }}
-                className="anim-rise sheen group inline-flex min-h-12 items-center gap-2 rounded-full bg-foil px-5 text-[15px] font-bold text-on-gold shadow-[0_10px_24px_-10px_rgb(0_0_0/0.7)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-12px_rgb(0_0_0/0.75)] active:translate-y-px active:scale-[0.98]"
-              >
-                {t("shopNow")}
-                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-              </Link>
-            </div>
-
-            <div className="absolute right-3 bottom-5 flex items-end gap-3 md:top-1/2 md:right-10 md:bottom-auto md:-translate-y-1/2 md:gap-5" aria-hidden>
-              {["p-red-kanjivaram", "p-pink-kurti", "p-cream-kurta", "p-kids-yellow-frock"].map((id, i) => (
-                <span
-                  key={id}
-                  className={cn(
-                    "relative block w-28 shrink-0 md:w-32 lg:w-36",
-                    i % 2 && "translate-y-4",
-                    i > 0 && "hidden",
-                    i === 1 && "md:block",
-                    i > 1 && "xl:block",
-                  )}
-                >
-                  <span className="anim-rise block" style={{ animationDelay: `${320 + i * 110}ms` }}>
-                  <span className={cn("block", i % 2 === 0 && "float-slow")} style={{ animationDelay: `${-i * 1.7}s` }}>
-                  <Image
-                    src={`/samples/market/${id}-${(i % 3) + 1}.jpg`}
-                    alt=""
-                    width={160}
-                    height={200}
-                    sizes="(max-width: 767px) 112px, 160px"
-                    className="arch-soft aspect-[4/5] w-full object-cover shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold)_55%,transparent),0_26px_50px_-18px_rgb(0_0_0/0.8)]"
-                    loading="lazy"
-                  />
-                  <span className="arch-soft absolute inset-0 bg-[linear-gradient(160deg,rgb(255_255_255/0.24),transparent_40%)]" />
-                  </span>
+          {/* hero: no panel, no picture behind it — the headline is the hero */}
+          <section className="grid gap-7 pt-2 lg:grid-cols-12 lg:gap-10 lg:pt-6">
+            <div className="lg:col-span-5 lg:flex lg:flex-col lg:justify-end">
+              <p className="anim-rise text-lg text-ink-soft">{t("hello", { name: profile?.name ? `, ${profile.name.split(" ")[0]}` : "" })}</p>
+              <h1 className="display mt-2 text-[3.2rem] md:text-[4.5rem] xl:text-[5.5rem]">
+                <span className="line-mask">
+                  <span className="anim-line" style={{ animationDelay: "60ms" }}>
+                    {t("heroTitle")}
                   </span>
                 </span>
-              ))}
+              </h1>
+              <p className="anim-rise mt-4 max-w-sm text-[17px] text-ink-soft" style={{ animationDelay: "260ms" }}>
+                {t("heroBody")}
+              </p>
+              <div className="anim-rise mt-5 flex items-center gap-2.5" style={{ animationDelay: "340ms" }}>
+                <Link
+                  href="/search?sort=new"
+                  className="group inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-btn)] bg-accent px-5 font-semibold text-on-accent transition-[background-color,transform] duration-150 hover:bg-accent-dark active:scale-[0.97]"
+                >
+                  {t("shopNow")}
+                  <ArrowRight className="size-[18px] transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden />
+                </Link>
+              </div>
             </div>
+
+            {/* the shop window: one photograph per category, uncovered left to right.
+                Above the fold, so the wipe is CSS: it plays before any JS arrives. */}
+            <nav
+              aria-label={tc("all")}
+              className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 lg:col-span-7 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0"
+            >
+              {CATEGORIES.map((c, i) => (
+                <Link key={c} href={`/search?category=${c}`} className="group w-[38vw] max-w-44 shrink-0 snap-start lg:w-auto lg:max-w-none">
+                  <span className="anim-wipe relative block aspect-[4/5] overflow-hidden rounded-[10px] bg-cream-deep lg:aspect-[3/2]" style={{ animationDelay: `${150 + i * 70}ms` }}>
+                    <Image
+                      src={`/samples/market/${CATEGORY_PHOTO[c]}.jpg`}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1023px) 40vw, 300px"
+                      className="object-cover object-[50%_22%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </span>
+                  <span className="mt-2 flex items-center gap-2">
+                    <span aria-hidden className={cn(`tile tile-${c}`, "size-2.5 shrink-0 rounded-full")} />
+                    <span className="font-display text-lg leading-none">{tc(c)}</span>
+                  </span>
+                </Link>
+              ))}
+            </nav>
           </section>
 
-          {/* categories: textured colour tiles with a brass hairline, popping in one after another */}
-          <nav aria-label={tc("all")} className="mt-5 grid grid-cols-3 gap-2.5 md:grid-cols-6 md:gap-3.5">
-            {CATEGORIES.map((c, i) => (
-              <Link
-                key={c}
-                href={`/search?category=${c}`}
-                style={{ animationDelay: `${60 + i * 55}ms` }}
-                className={cn(
-                  `tile tile-${c}`,
-                  "anim-pop-in tile-hover edge-gold flex h-20 items-end rounded-[18px] p-3 text-[15px] leading-tight font-bold shadow-soft md:h-24 md:p-3.5 md:text-base",
-                )}
-              >
-                <span className="relative">{tc(c)}</span>
-              </Link>
-            ))}
-          </nav>
-
           {/* shops near you */}
-          <section className="mt-9" aria-labelledby="shops-h">
+          <section className="mt-12 md:mt-16" aria-labelledby="shops-h">
             <SectionHead
               id="shops-h"
-              eyebrow={tc("all")}
               title={city ? t("shopsIn", { city }) : t("shopsNear")}
               action={
                 <button
                   type="button"
                   onClick={() => setCityOpen(true)}
-                  className="edge inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper px-3.5 font-semibold shadow-soft transition-transform hover:-translate-y-0.5 active:translate-y-px"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-semibold shadow-[inset_0_0_0_1px_var(--line)] transition-[box-shadow,transform] duration-150 hover:shadow-[inset_0_0_0_1px_var(--fg)] active:scale-[0.97]"
                 >
-                  <MapPin className="size-4 text-gold-deep" aria-hidden />
+                  <MapPin className="size-4" aria-hidden />
                   {city ?? t("allCities")}
                 </button>
               }
@@ -187,7 +146,7 @@ export default function MarketHome() {
             ) : !shops.data ? (
               <div className="flex gap-3 overflow-hidden">
                 {[0, 1, 2].map((i) => (
-                  <div key={i} className="skeleton h-28 w-40 shrink-0 rounded-[var(--radius-card)]" />
+                  <div key={i} className="skeleton h-[78px] w-60 shrink-0 rounded-[var(--radius-card)]" />
                 ))}
               </div>
             ) : (
@@ -197,13 +156,15 @@ export default function MarketHome() {
                   <RevealItem key={s.id} className="shrink-0">
                   <Link
                     href={`/shop/${s.slug}`}
-                    className="card-lux flex w-40 flex-col gap-2 p-3.5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-warm active:scale-[0.97] lg:w-52"
+                    className="card-lux flex w-60 items-center gap-3 p-3 transition-[box-shadow,transform] duration-200 hover:shadow-[0_0_0_1px_var(--fg)] active:scale-[0.98]"
                   >
-                    <ShopLogo shop={s} size={48} />
-                    <span className="line-clamp-1 font-display text-[17px] font-semibold">{s.name}</span>
-                    <span className="-mt-1.5 flex items-center gap-1 text-[13px] text-ink-soft">
-                      <MapPin className="size-3.5" aria-hidden />
-                      {s.city}
+                    <ShopLogo shop={s} size={52} />
+                    <span className="min-w-0">
+                      <span className="block truncate font-display text-xl leading-tight">{s.name}</span>
+                      <span className="mt-0.5 flex items-center gap-1 text-[14px] text-ink-soft">
+                        <MapPin className="size-3.5" aria-hidden />
+                        {s.city}
+                      </span>
                     </span>
                   </Link>
                   </RevealItem>
@@ -213,15 +174,14 @@ export default function MarketHome() {
           </section>
 
           {/* new arrivals */}
-          <section className="mt-9" aria-labelledby="new-h">
+          <section className="mt-12 md:mt-16" aria-labelledby="new-h">
             <SectionHead
               id="new-h"
-              eyebrow={t("shopNow")}
               title={t("newArrivals")}
               action={
-                <Link href="/search?sort=new" className="group inline-flex min-h-11 items-center gap-1 font-semibold text-accent-strong underline decoration-gold decoration-1 underline-offset-[6px] hover:decoration-2">
-                  {t("seeAll")}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                <Link href="/search?sort=new" className="group inline-flex min-h-11 items-center gap-1 font-semibold">
+                  <span className="link-draw">{t("seeAll")}</span>
+                  <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden />
                 </Link>
               }
             />

@@ -1,6 +1,7 @@
 "use client";
 import { ArrowRight, Eye, Mail, PlayCircle, ShoppingBag, Store } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
 import Link from "next/link";
 import { LogoMark } from "@/components/brand/logo-mark";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -30,6 +31,7 @@ function GoogleIcon() {
 function LoginInner() {
   const t = useTranslations("login");
   const tr = useTranslations("roles");
+  const ti = useTranslations("intro");
   const locale = useLocale();
   const router = useRouter();
   const params = useSearchParams();
@@ -94,15 +96,15 @@ function LoginInner() {
   <main className="mx-auto flex min-h-dvh max-w-[480px] flex-col px-4 pt-3 pb-6">
       <div className="flex items-center justify-between">
         <Link href="/market" className="flex items-center" aria-label="DukaanShoot">
-          <LogoMark size={40} />
+          <LogoMark size={34} />
         </Link>
         <LanguageSwitcher />
       </div>
 
-      <h1 className="anim-rise mt-6 font-display text-[1.8rem] leading-tight font-semibold md:text-[2.1rem]">{tr("title")}</h1>
+      <h1 className="anim-rise display mt-8 text-[2.6rem] md:text-[3rem]">{tr("title")}</h1>
 
       {/* "I want to SELL 🏪" / "I want to BUY 🛍️" */}
-      <div className="mt-4 grid grid-cols-2 gap-3" role="radiogroup" aria-label={tr("title")}>
+      <div className="mt-6 grid grid-cols-2 gap-3" role="radiogroup" aria-label={tr("title")}>
         {(
           [
             ["seller", Store, tr("sell"), tr("sellHint")],
@@ -118,17 +120,46 @@ function LoginInner() {
             style={{ animationDelay: `${80 + i * 80}ms` }}
             data-side={r}
             className={cn(
-              "anim-rise card-lux flex min-h-44 flex-col items-start gap-2 p-5 text-left transition-[transform,box-shadow] hover:-translate-y-1 active:scale-[0.97]",
-              role === r && "ring-2 ring-gold ring-offset-2 ring-offset-cream",
+              "anim-rise card-lux flex min-h-40 flex-col items-start gap-2 p-4 text-left transition-[transform,box-shadow] duration-150 active:scale-[0.97]",
+              role === r ? "shadow-[0_0_0_2px_var(--fg)]" : "hover:shadow-[0_0_0_1px_var(--fg)]",
             )}
           >
-            <span className="panel-night flex size-12 items-center justify-center rounded-2xl shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold)_40%,transparent),0_8px_18px_-10px_rgb(21_18_46/0.6)]" aria-hidden>
-              <Icon className="size-6 text-gold-light" />
+            <span className={cn("flex size-11 items-center justify-center rounded-full transition-colors duration-150", role === r ? "bg-accent text-on-accent" : "bg-ink/[0.06] text-ink")} aria-hidden>
+              <Icon className="size-[22px]" />
             </span>
-            <span className="font-display text-[1.15rem] leading-tight font-semibold">{title}</span>
-            <span className="text-sm text-ink-soft">{hint}</span>
+            <span className="mt-auto font-display text-[1.5rem] leading-[1.05]">{title}</span>
+            <span className="text-[14px] leading-snug text-ink-soft">{hint}</span>
           </button>
         ))}
+      </div>
+
+      {/* phones: the middle of the screen shows what the app does — three frames of a
+          contact sheet (garment → model photo → in the shop). Desktop has the side panel,
+          and short phones skip it so the buttons stay in reach. */}
+      <div className="flex flex-1 items-center py-6 lg:hidden [@media(max-height:720px)]:hidden" aria-hidden>
+        <ol className="grid w-full grid-cols-3 gap-2.5">
+          {(
+            [
+              ["/samples/garments/saree-red-silk.jpg", "s1t"],
+              ["/samples/results/saree-red-silk-1.jpg", "s2t"],
+              ["/samples/market/p-red-kanjivaram-2.jpg", "s3t"],
+            ] as const
+          ).map(([src, key], i) => (
+            <li key={key}>
+              <span className="relative block aspect-[4/5] overflow-hidden rounded-md bg-cream-deep">
+                <Image src={src} alt="" fill sizes="33vw" className="anim-wipe object-cover" style={{ animationDelay: `${260 + i * 110}ms` }} />
+                {/* the last frame is the item on sale: it gets its price tag */}
+                {i === 2 ? (
+                  <span className="tag anim-pop absolute bottom-2 left-2 text-[13px]" style={{ animationDelay: "800ms" }}>
+                    ₹2,499
+                  </span>
+                ) : null}
+              </span>
+              <span className="num mt-1.5 block text-[13px] text-ink-soft">{String(i + 1).padStart(2, "0")}</span>
+              <span className="block text-[14px] leading-tight font-semibold">{ti(key)}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <div className="mt-auto grid gap-3 pt-6">
@@ -153,12 +184,12 @@ function LoginInner() {
         )}
 
         <div className="my-1 flex items-center gap-3 text-sm text-ink-soft" aria-hidden>
-          <span className="rule-gold flex-1" />
+          <span className="rule flex-1" />
           {tr("or")}
-          <span className="rule-gold flex-1" />
+          <span className="rule flex-1" />
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="marigold" size="lg" onClick={() => demo("seller")} loading={busy === "demo-seller"} className="px-3 text-[15px]">
+          <Button variant="dark" size="lg" onClick={() => demo("seller")} loading={busy === "demo-seller"} className="px-3 text-[15px]">
             <PlayCircle aria-hidden />
             {tr("demoSeller")}
           </Button>
@@ -180,7 +211,7 @@ function LoginInner() {
 
       <Sheet open={emailOpen} onOpenChange={setEmailOpen} title={t("email")}>
         {sent ? (
-          <p className="rounded-2xl bg-green-50 p-4 pb-6 text-lg text-leaf dark:bg-green-950/40">{t("linkSent")}</p>
+          <p className="rounded-[var(--radius-card)] bg-leaf/10 p-4 pb-6 text-lg text-leaf">{t("linkSent")}</p>
         ) : (
           <form
             className="grid gap-4 pb-4"
@@ -199,7 +230,7 @@ function LoginInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("emailPlaceholder")}
-                className="min-h-14 rounded-2xl border-2 border-line bg-paper px-4 text-lg outline-none focus:border-accent"
+                className="field min-h-14"
               />
             </label>
             <Button type="submit" size="lg" block loading={busy === "email"}>

@@ -1,5 +1,6 @@
 "use client";
 import { m, type Variants } from "framer-motion";
+import { useState } from "react";
 import { enter, inView, rise, stagger } from "@/lib/motion";
 
 /**
@@ -11,6 +12,15 @@ import { enter, inView, rise, stagger } from "@/lib/motion";
  * Reduced motion: <MotionConfig reducedMotion="user"> drops the movement and
  * keeps a plain fade.
  */
+
+/**
+ * True when this screen was reached by tapping the main navigation. Read once at
+ * mount: entrances are skipped (`initial={false}`) so a tab switch is instant.
+ */
+export function useTabEntry() {
+  const [tab] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.nav === "tab");
+  return tab;
+}
 
 type Tag = "div" | "section" | "ul" | "ol" | "li" | "nav" | "article" | "p" | "span";
 
@@ -33,8 +43,9 @@ export function Reveal({
   children: React.ReactNode;
 } & Omit<React.HTMLAttributes<HTMLElement>, "style" | "className" | "children" | "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart">) {
   const Comp = m[as] as typeof m.div;
+  const instant = useTabEntry();
   return (
-    <Comp {...inView} variants={VARIANTS[variant]} custom={delay} className={className} style={style} {...rest}>
+    <Comp {...inView} initial={instant ? false : "hidden"} variants={VARIANTS[variant]} custom={delay} className={className} style={style} {...rest}>
       {children}
     </Comp>
   );
@@ -58,8 +69,9 @@ export function RevealGroup({
   children: React.ReactNode;
 } & Omit<React.HTMLAttributes<HTMLElement>, "style" | "className" | "children" | "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart">) {
   const Comp = m[as] as typeof m.div;
+  const instant = useTabEntry();
   return (
-    <Comp {...inView} variants={stagger(step, delay)} className={className} style={style} {...rest}>
+    <Comp {...inView} initial={instant ? false : "hidden"} variants={stagger(step, delay)} className={className} style={style} {...rest}>
       {children}
     </Comp>
   );

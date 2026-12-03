@@ -53,7 +53,7 @@ export default function HistoryPage() {
         {rows === null ? (
           <div className="mt-4 grid gap-2">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="skeleton h-16 rounded-2xl" />
+              <div key={i} className="skeleton h-16 rounded-[var(--radius-card)]" />
             ))}
           </div>
         ) : !rows.length ? (
@@ -67,7 +67,7 @@ export default function HistoryPage() {
               const Icon = r.kind === "buy" ? ArrowDownLeft : r.kind === "refund" ? RotateCcw : r.kind === "use" ? ArrowUpRight : Receipt;
               return (
                 <li key={r.id} className="flex items-center gap-3 px-4 py-3">
-                  <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full", r.delta > 0 ? "bg-green-50 text-leaf" : r.kind === "failed" ? "bg-red-50 text-danger" : "bg-saffron-50 text-saffron-700")}>
+                  <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full", r.delta > 0 ? "bg-leaf/10 text-leaf" : r.kind === "failed" ? "bg-danger/10 text-danger" : "bg-cream-deep text-ink-soft")}>
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <span className="min-w-0 flex-1">

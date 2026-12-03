@@ -1,6 +1,5 @@
 "use client";
 import { m as motion } from "framer-motion";
-import { Grain, Jaali, TempleBorder, Zari } from "@/components/brand/ornaments";
 import { pop, rise } from "@/lib/motion";
 import { ChevronRight, Coins, History, ShieldCheck, Smartphone, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -100,7 +99,7 @@ export default function CreditsPage() {
         name: "DukaanShoot",
         description: t("photos", { count: pack.credits }),
         prefill: { contact: profile.phone ?? "", email: profile.email ?? "" },
-        theme: { color: "#E8871E" },
+        theme: { color: "#C8155E" },
         // UPI first — what most shopkeepers use
         config: {
           display: {
@@ -127,28 +126,23 @@ export default function CreditsPage() {
       <AppHeader side="seller" back="/seller/shop" />
       <main className="mx-auto max-w-5xl px-4 lg:px-6">
         <div className="flex items-center gap-2">
-          <h1 className="font-display text-2xl md:text-3xl">{t("title")}</h1>
+          <h1 className="display text-[2.6rem] md:text-[3.2rem]">{t("title")}</h1>
           {config.demoMode ? <DemoBadge /> : null}
         </div>
 
-        <motion.div variants={pop} initial="hidden" animate="show" className="panel-night sheen mt-4 rounded-[var(--radius-lux)] p-6 shadow-warm">
-          <Jaali className="text-gold-light opacity-[0.08]" />
-          <Grain />
-          <TempleBorder className="absolute inset-x-0 top-0 h-1.5 text-gold opacity-60" />
-          <p className="eyebrow relative text-gold-light/90">
-            <Zari className="size-2.5" />
-            {t("balance")}
-          </p>
-          <p className="relative mt-2 flex items-center gap-3 font-display text-3xl font-semibold text-ivory md:text-4xl">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-foil shadow-[0_8px_20px_-8px_rgb(0_0_0/0.7)]">
-              <Coins className="size-7 text-on-gold" aria-hidden />
-            </span>
-            {tc("photosLeft", { count: profile.credits })}
-          </p>
+        {/* the balance, on the ink surface: one big number */}
+        <motion.div variants={pop} initial="hidden" animate="show" className="panel-ink mt-5 flex items-end justify-between gap-4 rounded-[var(--radius-lux)] p-6">
+          <div>
+            <p className="text-[14px] font-semibold text-on-ink/60">{t("balance")}</p>
+            <p className="mt-2 font-display text-3xl leading-tight md:text-4xl">{tc("photosLeft", { count: profile.credits })}</p>
+          </div>
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-haldi text-on-gold">
+            <Coins className="size-6" aria-hidden />
+          </span>
         </motion.div>
 
         {config.demoMode ? (
-          <p className="mt-3 flex items-center gap-2 rounded-2xl border-2 border-dashed border-saffron-300 bg-saffron-50 px-4 py-3 font-semibold text-saffron-800">
+          <p className="mt-3 flex items-center gap-2 rounded-[var(--radius-card)] border border-dashed border-line px-4 py-3 font-semibold">
             <ShieldCheck className="size-5 shrink-0" aria-hidden />
             {t("testMode")}
           </p>
@@ -162,14 +156,14 @@ export default function CreditsPage() {
               initial="hidden"
               animate="show"
               custom={0.12 + i * 0.07}
-              className={cn("card-lux relative p-5 transition-shadow duration-300 hover:shadow-warm", pack.tag === "popular" && "ring-2 ring-gold ring-offset-2 ring-offset-cream")}
+              className={cn("card-lux relative p-5 transition-shadow duration-200", pack.tag === "popular" ? "shadow-[0_0_0_2px_var(--fg)]" : "hover:shadow-[0_0_0_1px_var(--fg)]")}
             >
               {pack.tag ? (
-                <span className="absolute -top-3 left-5 rounded-full bg-foil px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-on-gold uppercase shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold-deep)_45%,transparent),0_6px_14px_-6px_rgb(21_18_46/0.45)]">{pack.tag === "popular" ? t("popular") : t("best")}</span>
+                <span className="tag absolute -top-3 left-4 text-[13px]">{pack.tag === "popular" ? t("popular") : t("best")}</span>
               ) : null}
               <div className="grid gap-3">
                 <div className="flex items-baseline justify-between gap-2 pt-1">
-                  <p className="text-2xl font-extrabold whitespace-nowrap">{t("photos", { count: pack.credits })}</p>
+                  <p className="font-display text-[1.75rem] leading-none whitespace-nowrap">{t("photos", { count: pack.credits })}</p>
                   <p className="text-[15px] text-ink-soft">{t("perPhoto", { price: (pack.pricePaise / 100 / pack.credits).toFixed(2) })}</p>
                 </div>
                 <Button block onClick={() => buy(pack)} loading={busy === pack.id} disabled={!!busy || verifying}>
@@ -182,8 +176,8 @@ export default function CreditsPage() {
         </div>
         <p className="mt-3 text-center text-[15px] text-ink-soft">{t("upiFirst")}</p>
 
-        <Link href="/seller/credits/history" className="mt-5 flex min-h-14 items-center gap-3 rounded-[var(--radius-card)] bg-paper px-4 font-semibold shadow-soft">
-          <History className="size-6 text-saffron-700" aria-hidden />
+        <Link href="/seller/credits/history" className="card-lux mt-5 flex min-h-14 items-center gap-3 px-4 font-semibold transition-shadow duration-150 hover:shadow-[0_0_0_1px_var(--fg)]">
+          <History className="size-5" aria-hidden />
           <span className="flex-1">{t("history")}</span>
           <ChevronRight className="size-5" aria-hidden />
         </Link>
@@ -193,9 +187,9 @@ export default function CreditsPage() {
       <Sheet open={!!sim} onOpenChange={(o) => !o && setSim(null)} title={t("simTitle")} description={t("simBody")}>
         {sim ? (
           <div className="grid gap-3 pb-4">
-            <div className="flex items-center justify-between rounded-2xl bg-paper p-4 shadow-soft">
+            <div className="card-lux flex items-center justify-between p-4">
               <span className="text-lg font-semibold">{t("photos", { count: sim.pack.credits })}</span>
-              <span className="text-xl font-extrabold">{rupees(sim.pack.pricePaise)}</span>
+              <span className="text-xl font-bold">{rupees(sim.pack.pricePaise)}</span>
             </div>
             <Button
               size="lg"

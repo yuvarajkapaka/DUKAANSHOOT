@@ -40,7 +40,7 @@ export function OrdersTable({ orders, shopName, fresh }: { orders: Order[]; shop
     const Icon = on ? (sort.dir === 1 ? ArrowUp : ArrowDown) : ArrowUpDown;
     return (
       <th scope="col" aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={cn("px-3 py-2 text-left", className)}>
-        <button type="button" onClick={() => setSort((s) => ({ key: k, dir: s.key === k ? ((-s.dir) as 1 | -1) : k === "date" || k === "total" ? -1 : 1 }))} className="inline-flex min-h-10 items-center gap-1 rounded-lg px-1 font-semibold hover:bg-accent-soft">
+        <button type="button" onClick={() => setSort((s) => ({ key: k, dir: s.key === k ? ((-s.dir) as 1 | -1) : k === "date" || k === "total" ? -1 : 1 }))} className="inline-flex min-h-10 items-center gap-1 rounded-lg px-1 font-semibold hover:bg-ink/[0.06]">
           {children}
           <Icon className={cn("size-4", !on && "opacity-40")} aria-hidden />
         </button>
@@ -69,7 +69,7 @@ export function OrdersTable({ orders, shopName, fresh }: { orders: Order[]; shop
         </thead>
         <tbody>
           {sorted.map((o) => (
-            <tr key={o.id} className={cn("border-b border-line align-middle transition-colors last:border-0 hover:bg-saffron-50", fresh.has(o.id) && o.status === "new" && "bg-accent-soft")}>
+            <tr key={o.id} className={cn("border-b border-line align-middle transition-colors last:border-0 hover:bg-cream-deep", fresh.has(o.id) && o.status === "new" && "bg-accent-soft")}>
               <td className="px-3 py-3">
                 <Link href={`/seller/orders/${o.id}`} className="font-semibold hover:underline">
                   {o.code}
@@ -86,7 +86,7 @@ export function OrdersTable({ orders, shopName, fresh }: { orders: Order[]; shop
               <td className="px-3 py-3">
                 <span className="flex -space-x-2">
                   {o.items.slice(0, 3).map((it) => (
-                    <span key={it.id} className="relative block aspect-[4/5] w-9 overflow-hidden rounded-md border-2 border-paper bg-saffron-50" title={`${it.title} · ${it.size} × ${it.qty}`}>
+                    <span key={it.id} className="relative block aspect-[4/5] w-9 overflow-hidden rounded-md border-2 border-paper bg-cream-deep" title={`${it.title} · ${it.size} × ${it.qty}`}>
                       <SmartImage src={it.image} alt={it.title} sizes="36px" />
                     </span>
                   ))}

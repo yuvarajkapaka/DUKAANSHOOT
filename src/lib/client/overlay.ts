@@ -45,11 +45,11 @@ export async function addTextOverlay(image: Blob, text: OverlayText): Promise<Bl
       const tw = ctx.measureText(price).width;
       const bx = W - pad - tw - ps * 0.6;
       const by = H - band - ps * 0.3;
-      ctx.fillStyle = "#E8871E";
+      ctx.fillStyle = "#F3B21B";
       ctx.beginPath();
       ctx.roundRect(bx, by - ps * 1.05, tw + ps * 0.6, ps * 1.4, ps * 0.3);
       ctx.fill();
-      ctx.fillStyle = "#1E1B4B";
+      ctx.fillStyle = "#16140F";
       ctx.fillText(price, bx + ps * 0.3, by + ps * 0.05);
     }
     const ns = Math.round(W * 0.06);

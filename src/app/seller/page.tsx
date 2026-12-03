@@ -2,24 +2,22 @@
 import { m as motion } from "framer-motion";
 import { ArrowRight, Camera, Eye, Package, ShoppingBag, Store } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppHeader } from "@/components/app-chrome";
-import { GoldRule, Grain, Jaali, RangoliMotif, SectionHead, TempleBorder, Zari } from "@/components/brand/ornaments";
+import { SectionHead } from "@/components/brand/ornaments";
 import { useMarketQuery, useMarketState } from "@/components/market-state";
 import { OrderCard } from "@/components/market/order-card";
 import { useAuthed } from "@/components/providers";
 import { WhatsAppIcon } from "@/components/results/whatsapp-icon";
 import { Button } from "@/components/ui/button";
 import { Counter, PullToRefresh } from "@/components/ui/feedback";
-import { Reveal } from "@/components/ui/reveal";
+import { Reveal, useTabEntry } from "@/components/ui/reveal";
 import { useCreateStore } from "@/lib/client/create-store";
 import { ensureShop } from "@/lib/client/ensure-shop";
 import { enter, tap } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
-// marigold, indigo, teal, butter (same tiles as the market categories)
-const STAT_TILES = ["tile-sarees", "tile-kurtas", "tile-lehengas", "tile-kids"];
 
 export default function SellerDashboard() {
   const t = useTranslations("seller");
@@ -40,6 +38,7 @@ export default function SellerDashboard() {
   const views = (products.data ?? []).reduce((a, p) => a + p.views, 0);
   const wa = (products.data ?? []).reduce((a, p) => a + p.waClicks, 0);
   const ready = !!products.data && !!orders.data;
+  const instant = useTabEntry();
 
   const stats = [
     { icon: ShoppingBag, label: t("todayOrders"), value: todayOrders, href: "/seller/orders" },
@@ -58,90 +57,94 @@ export default function SellerDashboard() {
         }}
       >
         <main className="mx-auto max-w-6xl px-4 lg:px-6">
-          <div className="anim-rise pt-1">
-            <p className="eyebrow">
-              <Zari className="size-2.5" />
-              {tn("dashboard")}
-            </p>
-            <h1 className="mt-1 font-display text-[1.9rem] leading-tight md:text-4xl">{th("greeting", { name: profile.shopName })}</h1>
+          <div className="pt-1 lg:pt-4">
+            <p className="anim-rise eyebrow">{tn("dashboard")}</p>
+            <h1 className="display mt-2 text-[2.6rem] md:text-[3.6rem]">
+              <span className="line-mask">
+                <span className="anim-line" style={{ animationDelay: "60ms" }}>
+                  {th("greeting", { name: profile.shopName })}
+                </span>
+              </span>
+            </h1>
           </div>
 
           {waiting ? (
-            <Link href="/seller/orders" className="anim-rise group relative mt-4 flex min-h-14 items-center gap-3 overflow-hidden rounded-full bg-[linear-gradient(120deg,#d42a52,#9b0e32)] px-5 text-white shadow-warm transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.99]">
+            <Link href="/seller/orders" className="anim-rise group relative mt-5 flex min-h-14 items-center gap-3 overflow-hidden rounded-[var(--radius-btn)] bg-ink px-5 text-cream transition-transform duration-150 active:scale-[0.99]">
               <span className="relative flex size-3">
-                <span key={waiting} className="anim-ping absolute inline-flex size-full rounded-full bg-white" aria-hidden />
-                <span className="relative inline-flex size-3 rounded-full bg-white" />
+                <span key={waiting} className="anim-ping absolute inline-flex size-full rounded-full bg-accent" aria-hidden />
+                <span className="relative inline-flex size-3 rounded-full bg-accent" />
               </span>
-              <span className="relative flex-1 font-display text-[17px] font-semibold">
-                {waiting} · {t("newOrders")}
+              <span className="relative flex-1 text-[17px] font-semibold">
+                <span className="num">{waiting}</span> · {t("newOrders")}
               </span>
-              <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              <ArrowRight className="size-5 transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden />
             </Link>
           ) : null}
 
-          {/* Rangoli Grid stat tiles: 2×2 on phones, one row on laptops */}
-          <div className="stagger mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4">
+          {/* the day's numbers, set like a ledger: big condensed figures between hairlines */}
+          <div className="stagger mt-6 grid grid-cols-2 border-t-2 border-ink lg:grid-cols-4">
             {stats.map(({ icon: Icon, label, value, href }, i) => (
               <Link
                 key={label}
                 href={href}
                 style={{ "--i": i } as React.CSSProperties}
-                className={cn(STAT_TILES[i % STAT_TILES.length], "tile tile-hover edge-gold flex min-h-32 flex-col justify-between rounded-[var(--radius-lux)] p-4 shadow-soft active:scale-[0.97] md:p-5")}
+                className="group flex min-h-32 flex-col justify-between border-b border-line p-4 transition-colors duration-150 odd:border-r hover:bg-paper lg:border-r lg:last:border-r-0 md:p-5"
               >
-                <span className="relative flex size-10 items-center justify-center rounded-xl bg-white/20 shadow-[0_0_0_1px_rgb(255_255_255/0.28),inset_0_1px_0_rgb(255_255_255/0.4)] backdrop-blur-sm">
-                  <Icon className="size-5" aria-hidden />
+                <span className="flex items-center justify-between text-[14px] font-semibold text-ink-soft">
+                  {label}
+                  <Icon className="size-[18px] shrink-0 transition-colors group-hover:text-ink" aria-hidden />
                 </span>
-                <span className="relative">
-                  <span className="block font-display text-[2.1rem] leading-none font-semibold md:text-[2.6rem]">{ready ? <Counter value={value} /> : <span className="skeleton inline-block h-8 w-12 rounded" />}</span>
-                  <span className="mt-1.5 block text-[13px] leading-tight font-semibold tracking-[0.04em] uppercase opacity-80">{label}</span>
-                </span>
+                <span className="num block text-[2.75rem] leading-none font-bold md:text-[3.4rem]">{ready ? <Counter value={value} /> : <span className="skeleton inline-block h-10 w-14 rounded" />}</span>
               </Link>
             ))}
           </div>
 
           <div className="lg:mt-6 lg:grid lg:grid-flow-dense lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6">
+          {/* the one thing a seller comes here to do: a solid rani panel, with the
+              before → after it produces shown right on it */}
           <motion.button
             type="button"
             variants={enter}
-            initial="hidden"
+            initial={instant ? false : "hidden"}
             animate="show"
-            custom={0.2}
+            custom={0.15}
             whileTap={tap}
             onClick={() => {
               reset();
               router.push("/seller/create/capture");
             }}
-            className="panel-night sheen group relative mt-5 flex w-full items-center gap-4 overflow-hidden rounded-[var(--radius-lux)] p-5 text-left shadow-warm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-e3)] lg:col-start-2 lg:mt-0"
+            className="group relative mt-6 flex w-full items-center gap-4 overflow-hidden rounded-[var(--radius-lux)] bg-accent p-5 text-left text-on-accent transition-colors duration-200 hover:bg-accent-dark lg:col-start-2 lg:mt-0 lg:flex-col lg:items-start lg:p-6"
           >
-            <Jaali className="text-gold-light opacity-[0.1]" />
-            <RangoliMotif className="spin-slow absolute -top-10 -right-10 size-40 text-gold-light opacity-[0.18]" />
-            <Grain />
-            <TempleBorder className="absolute inset-x-0 top-0 h-1.5 text-gold opacity-60" />
-            <span className="relative flex size-16 shrink-0 items-center justify-center rounded-2xl bg-foil shadow-[0_8px_20px_-8px_rgb(0_0_0/0.7)] transition-transform duration-300 ease-pop group-hover:-rotate-6 group-hover:scale-105">
-              <Camera className="size-8 text-on-gold" aria-hidden />
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-accent">
+              <Camera className="size-7" aria-hidden />
             </span>
-            <span className="relative">
-              <span className="text-foil block font-display text-2xl leading-tight font-semibold">{t("makePhotos")}</span>
-              <span className="text-[15px] font-medium text-mist/75">{t("makePhotosHint")}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-[1.75rem] leading-[1.05] lg:text-[2rem]">{t("makePhotos")}</span>
+              <span className="mt-1 block text-[15px] text-white/80">{t("makePhotosHint")}</span>
             </span>
+            <span className="hidden items-end gap-2 lg:flex" aria-hidden>
+              <Image src="/samples/garments/kurta-women-pink.jpg" alt="" width={64} height={80} className="aspect-[4/5] w-16 rounded-md object-cover" />
+              <ArrowRight className="mb-8 size-4 text-white/70 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
+              <Image src="/samples/results/kurta-women-pink-1.jpg" alt="" width={96} height={120} className="aspect-[4/5] w-24 rounded-md object-cover" />
+            </span>
+            <ArrowRight className="size-6 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 lg:hidden" aria-hidden />
           </motion.button>
 
           <section className="mt-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0" aria-labelledby="ro">
             <SectionHead
               id="ro"
-              eyebrow={t("todayOrders")}
               title={t("recentOrders")}
               action={
-                <Link href="/seller/orders" className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent-strong underline decoration-gold decoration-1 underline-offset-[6px] hover:decoration-2">
-                  {t("seeOrders")}
-                  <ArrowRight className="size-4" aria-hidden />
+                <Link href="/seller/orders" className="group inline-flex min-h-11 items-center gap-1 font-semibold">
+                  <span className="link-draw">{t("seeOrders")}</span>
+                  <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden />
                 </Link>
               }
             />
             {!orders.data ? (
               <div className="skeleton h-28 rounded-[var(--radius-card)]" />
             ) : !orders.data.length ? (
-              <p className="rounded-[var(--radius-lux)] border border-dashed border-gold/40 bg-gold-soft/30 p-6 text-center text-ink-soft">{t("noOrders")}</p>
+              <p className="rounded-[var(--radius-card)] border border-dashed border-line p-8 text-center text-ink-soft">{t("noOrders")}</p>
             ) : (
               <div className="grid gap-3">
                 {orders.data.slice(0, 5).map((o, i) => (
@@ -155,14 +158,11 @@ export default function SellerDashboard() {
 
           {s ? (
             <Reveal as="section" delay={0.1} className="card-lux mt-6 p-5 lg:col-start-2 lg:mt-0">
-              <p className="eyebrow">
-                <Zari className="size-2.5" />
-                {t("yourShop")}
-              </p>
-              <p className="mt-1.5 truncate font-mono text-[15px] text-ink-soft">/shop/{s.slug}</p>
-              <GoldRule className="mt-3" diamond={false} />
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <Button asChild variant="soft" size="sm">
+              <p className="eyebrow">{t("yourShop")}</p>
+              <p className="mt-1 truncate font-display text-2xl leading-tight">{s.name}</p>
+              <p className="mt-0.5 truncate text-[14px] text-ink-soft">/shop/{s.slug}</p>
+              <div className="mt-4 grid gap-2 min-[440px]:grid-cols-2">
+                <Button asChild variant="dark" size="sm">
                   <Link href="/seller/shop">
                     <Store aria-hidden />
                     {s.name.length > 14 ? s.name.slice(0, 13) + "…" : s.name}

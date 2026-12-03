@@ -10,7 +10,7 @@ import { useMarketState } from "../market-state";
 
 const PARTICLES = Array.from({ length: 8 }, (_, i) => (i / 8) * Math.PI * 2);
 
-/** Wishlist heart: pops, bursts small particles and turns rose red. */
+/** Wishlist heart: fills rani pink with a small pop and a short burst (saving is a rare, happy act). */
 export function HeartButton({ productId, className, size = "md" }: { productId: string; className?: string; size?: "md" | "lg" }) {
   const t = useTranslations("market");
   const { wishlist, toggleWishlist } = useMarketState();
@@ -29,14 +29,14 @@ export function HeartButton({ productId, className, size = "md" }: { productId: 
         if (r) setBurst((b) => b + 1);
       }}
       className={cn(
-        "glass-paper relative flex items-center justify-center rounded-full shadow-[0_0_0_1px_var(--hairline),0_6px_16px_-8px_rgb(21_18_46/0.5)] transition-[transform,background-color] duration-300 hover:scale-105 active:scale-90",
-        on ? "bg-rose" : "bg-white",
-        size === "lg" ? "size-14" : "size-12",
+        "relative flex items-center justify-center rounded-full transition-[transform,background-color] duration-200 active:scale-90",
+        on ? "bg-rose" : "bg-white/92",
+        size === "lg" ? "size-12" : "size-11",
         className,
       )}
     >
       <motion.span key={`h${burst}`} initial={burst ? { scale: 0.6 } : false} animate={{ scale: 1 }} transition={spring.joy}>
-        <Heart className={cn(size === "lg" ? "size-7" : "size-6", on ? "fill-white text-white" : "text-night")} aria-hidden />
+        <Heart className={cn(size === "lg" ? "size-6" : "size-5", on ? "fill-white text-white" : "text-night")} strokeWidth={2} aria-hidden />
       </motion.span>
       <AnimatePresence>
         {burst ? (
@@ -45,7 +45,7 @@ export function HeartButton({ productId, className, size = "md" }: { productId: 
               <motion.span
                 key={i}
                 className="absolute top-1/2 left-1/2 size-1.5 rounded-full"
-                style={{ background: i % 2 ? "#E11D48" : "#FB923C" }}
+                style={{ background: i % 2 ? "#C8155E" : "#F3B21B" }}
                 initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
                 animate={{ x: Math.cos(a) * 26, y: Math.sin(a) * 26, opacity: 0, scale: 0.4 }}
                 transition={{ duration: DUR.slow, ease: EASE.out }}

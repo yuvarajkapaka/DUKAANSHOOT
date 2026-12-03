@@ -36,44 +36,44 @@ export function CartDrawer({ open, onOpenChange }: { open: boolean; onOpenChange
             </Dialog.Overlay>
             <Dialog.Content asChild forceMount>
               <motion.aside
-                className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-cream shadow-2xl outline-none"
+                className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-cream shadow-[var(--shadow-e3)] outline-none"
                 initial={{ x: "100%" }}
                 animate={{ x: 0, transition: spring.snappy }}
                 exit={{ x: "100%", transition: { duration: DUR.normal, ease: EASE.in } }}
               >
                 <div className="flex items-center justify-between border-b border-line px-5 py-4">
-                  <Dialog.Title className="flex items-center gap-2 font-display text-xl">
-                    <ShoppingBag className="size-6 text-accent-strong" aria-hidden />
+                  <Dialog.Title className="flex items-center gap-2 font-display text-2xl">
+                    <ShoppingBag className="size-6 text-ink-soft" aria-hidden />
                     {t("title")}
                   </Dialog.Title>
                   <Dialog.Description className="sr-only">{t("separate")}</Dialog.Description>
-                  <Dialog.Close className="inline-flex size-11 items-center justify-center rounded-full hover:bg-accent-soft" aria-label={tc("close")}>
+                  <Dialog.Close className="-mr-2 inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.06]" aria-label={tc("close")}>
                     <X className="size-6" aria-hidden />
                   </Dialog.Close>
                 </div>
                 <div className="flex-1 overflow-y-auto px-5 py-4">
                   {!groups ? (
-                    <div className="skeleton h-32 rounded-2xl" />
+                    <div className="skeleton h-32 rounded-[var(--radius-card)]" />
                   ) : !groups.length ? (
                     <p className="py-10 text-center text-ink-soft">{t("empty")}</p>
                   ) : (
                     groups.map((g) => (
                       <section key={g.shop.id} className="mb-4">
-                        <h3 className="mb-2 font-semibold">{t("fromShop", { shop: g.shop.name })}</h3>
+                        <h3 className="mb-2 text-[15px] font-semibold text-ink-soft">{t("fromShop", { shop: g.shop.name })}</h3>
                         <ul className="grid gap-3">
                           {g.lines.map(({ item, product }) => (
-                            <li key={item.id} className="flex gap-3 rounded-2xl bg-paper p-2 shadow-soft">
-                              <span className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl bg-saffron-50">
+                            <li key={item.id} className="card-lux flex gap-3 p-2.5">
+                              <span className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-md bg-cream-deep">
                                 <SmartImage src={product.images[0]} alt="" sizes="64px" />
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="line-clamp-2 text-[15px] font-medium">{product.title}</span>
-                                <span className="text-sm text-ink-soft">
+                                <span className="block text-[14px] text-ink-soft">
                                   {item.size} × {item.qty}
                                 </span>
-                                <span className="block font-bold">{rupees(product.pricePaise * item.qty)}</span>
+                                <span className="num block text-lg font-bold">{rupees(product.pricePaise * item.qty)}</span>
                               </span>
-                              <button type="button" onClick={() => removeFromCart([item.id])} className="self-start rounded-full p-2 text-danger hover:bg-red-50" aria-label={t("remove")} title={t("remove")}>
+                              <button type="button" onClick={() => removeFromCart([item.id])} className="flex size-11 shrink-0 items-center justify-center self-start rounded-full text-danger transition-colors hover:bg-danger/10" aria-label={t("remove")} title={t("remove")}>
                                 <Trash2 className="size-5" aria-hidden />
                               </button>
                             </li>
@@ -85,9 +85,9 @@ export function CartDrawer({ open, onOpenChange }: { open: boolean; onOpenChange
                 </div>
                 {groups?.length ? (
                   <div className="safe-bottom grid gap-2 border-t border-line px-5 pt-4">
-                    <p className="flex justify-between font-display text-xl font-bold">
-                      <span>{t("total")}</span>
-                      <span>{rupees(total)}</span>
+                    <p className="flex items-baseline justify-between">
+                      <span className="font-semibold">{t("total")}</span>
+                      <span className="num text-[1.75rem] leading-none font-bold">{rupees(total)}</span>
                     </p>
                     <Button size="lg" onClick={() => go(profile ? "/checkout" : "/login?next=/checkout")}>
                       {t("checkout")}

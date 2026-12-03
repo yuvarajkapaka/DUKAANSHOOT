@@ -9,11 +9,11 @@ export function ShopLogo({ shop, size = 48, className }: { shop: Pick<Shop, "log
   const style = { width: size, height: size };
   if (!url) {
     return (
-      <span className={cn("flex shrink-0 items-center justify-center rounded-2xl bg-accent-soft", className)} style={style}>
-        <Store className="text-accent-strong" style={{ width: size / 2, height: size / 2 }} aria-hidden />
+      <span className={cn("flex shrink-0 items-center justify-center rounded-[22%] bg-cream-deep", className)} style={style}>
+        <Store className="text-ink-soft" style={{ width: size / 2, height: size / 2 }} aria-hidden />
       </span>
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={url} alt="" width={size} height={size} className={cn("shrink-0 rounded-2xl object-cover", className)} style={style} />;
+  return <img src={url} alt="" width={size} height={size} className={cn("shrink-0 rounded-[22%] object-cover", className)} style={style} />;
 }

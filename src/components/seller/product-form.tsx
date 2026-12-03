@@ -27,7 +27,7 @@ interface Candidate {
   imageId?: string;
 }
 
-const input = "min-h-12 w-full rounded-xl border-2 border-line bg-paper px-3 text-lg outline-none focus:border-accent";
+const input = "field";
 
 function FirstProduct({ shop, productId }: { shop: Shop; productId: string }) {
   const t = useTranslations("products");
@@ -195,7 +195,7 @@ export function ProductForm({ generationId, product }: { generationId?: string; 
                   role="checkbox"
                   aria-checked={n >= 0}
                   onClick={() => togglePick(c.key)}
-                  className={cn("relative aspect-[4/5] overflow-hidden rounded-2xl bg-saffron-50 transition-transform active:scale-95", n >= 0 ? "ring-3 ring-accent" : "opacity-55")}
+                  className={cn("relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-cream-deep transition-transform active:scale-95", n >= 0 ? "ring-3 ring-accent" : "opacity-55")}
                 >
                   <SmartImage src={c.url} alt="" sizes="160px" />
                   <AnimatePresence>
@@ -208,7 +208,7 @@ export function ProductForm({ generationId, product }: { generationId?: string; 
                 </button>
               );
             })}
-            <button type="button" onClick={openGallery} className="flex aspect-[4/5] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-line p-2 text-center text-sm font-semibold text-ink-soft active:scale-95">
+            <button type="button" onClick={openGallery} className="flex aspect-[4/5] flex-col items-center justify-center gap-1 rounded-[var(--radius-card)] border-2 border-dashed border-line p-2 text-center text-sm font-semibold text-ink-soft active:scale-95">
               <ImagePlus className="size-7" aria-hidden />
               {t("pickPhotos")}
             </button>
@@ -216,7 +216,7 @@ export function ProductForm({ generationId, product }: { generationId?: string; 
         </section>
 
         <div>
-        <section className="mt-5 grid gap-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft lg:mt-0">
+        <section className="mt-5 grid gap-4 card-lux p-4 md:p-5 lg:mt-0">
           <label className="grid gap-1 font-semibold">
             {t("name")}
             <input className={input} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("namePlaceholder")} />
@@ -260,7 +260,7 @@ export function ProductForm({ generationId, product }: { generationId?: string; 
           </fieldset>
           <div>
             <p className="mb-2 font-semibold">{t("stockQty")}</p>
-            <div className="flex w-fit items-center rounded-full border-2 border-line" role="group" aria-label={t("stockQty")}>
+            <div className="stepper w-fit" role="group" aria-label={t("stockQty")}>
               <button type="button" onClick={() => setStock((s) => Math.max(0, s - 1))} className="flex size-12 items-center justify-center" aria-label="−1">
                 <Minus className="size-5" aria-hidden />
               </button>
@@ -274,7 +274,7 @@ export function ProductForm({ generationId, product }: { generationId?: string; 
           </div>
           <label className="grid gap-1 font-semibold">
             {t("description")}
-            <textarea className={cn(input, "min-h-24 py-2")} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t("descPlaceholder")} />
+            <textarea className={cn(input, "min-h-28")} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t("descPlaceholder")} />
           </label>
         </section>
 
@@ -329,7 +329,7 @@ export function ProductForm({ generationId, product }: { generationId?: string; 
                     setCands((c) => [...c, { key: im.id, url: im.url, genId: g.id, imageId: im.id }]);
                     setPicked((p) => [...p, im.id]);
                   }}
-                  className="relative aspect-[4/5] overflow-hidden rounded-xl bg-saffron-50"
+                  className="relative aspect-[4/5] overflow-hidden rounded-xl bg-cream-deep"
                   aria-pressed={picked.includes(im.id)}
                 >
                   <SmartImage src={im.thumb ?? im.url} alt="" sizes="120px" />

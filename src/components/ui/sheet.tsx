@@ -58,26 +58,26 @@ export function Sheet({
             <Dialog.Content asChild forceMount>
               <motion.div
                 className={cn(
-                  "safe-bottom fixed z-50 overflow-y-auto bg-cream shadow-2xl outline-none",
+                  "safe-bottom fixed z-50 overflow-y-auto bg-cream shadow-[var(--shadow-e3)] outline-none",
                   dialog
-                    ? "inset-0 m-auto h-fit max-h-[85dvh] w-[calc(100%-48px)] max-w-lg rounded-[28px] px-6 pt-5"
-                    : "inset-x-0 bottom-0 max-h-[92dvh] w-full rounded-t-[28px] px-4 pt-2",
+                    ? "inset-0 m-auto h-fit max-h-[85dvh] w-[calc(100%-48px)] max-w-lg rounded-[20px] px-6 pt-5"
+                    : "inset-x-0 bottom-0 max-h-[92dvh] w-full rounded-t-[20px] px-4 pt-2",
                   className,
                 )}
                 {...motionProps}
               >
                 {!dialog ? (
                   <div className="flex cursor-grab touch-none justify-center pt-1 pb-3" onPointerDown={(e) => drag.start(e)} aria-hidden>
-                    <span className="h-1.5 w-12 rounded-full bg-line" />
+                    <span className="h-1 w-10 rounded-full bg-ink/20" />
                   </div>
                 ) : null}
                 <div className="mb-4 flex items-start justify-between gap-3" onPointerDown={dialog ? undefined : (e) => drag.start(e)}>
                   <div>
-                    <Dialog.Title className="font-display text-xl">{title}</Dialog.Title>
+                    <Dialog.Title className="font-display text-2xl leading-tight">{title}</Dialog.Title>
                     {description ? <Dialog.Description className="mt-1 text-ink-soft">{description}</Dialog.Description> : <Dialog.Description className="sr-only">{title}</Dialog.Description>}
                   </div>
-                  <Dialog.Close className="group inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-paper shadow-soft transition-[background-color,transform] hover:bg-accent-soft active:scale-95" aria-label={t("close")}>
-                    <X className="size-6 transition-transform duration-300 group-hover:rotate-90" aria-hidden />
+                  <Dialog.Close className="-mr-2 inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-[background-color,transform] hover:bg-ink/[0.06] active:scale-95" aria-label={t("close")}>
+                    <X className="size-6" aria-hidden />
                   </Dialog.Close>
                 </div>
                 {children}

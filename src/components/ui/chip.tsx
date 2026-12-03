@@ -5,7 +5,7 @@ import { haptic } from "@/lib/client/effects";
 import { iconSwap } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/** Big, round choice chip. Selected = an indigo night face with a brass hairline + a checkmark pops in. */
+/** Big, round choice chip. Selected = solid ink with a check that swaps in. */
 export function Chip({
   selected,
   onClick,
@@ -31,18 +31,18 @@ export function Chip({
         onClick();
       }}
       className={cn(
-        "inline-flex min-h-12 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-[transform,background-color,color,box-shadow] duration-200 active:scale-95",
+        "inline-flex min-h-12 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.96]",
         selected
-          ? "panel-night text-ivory shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold)_45%,transparent),0_8px_18px_-8px_rgb(21_18_46/0.5)]"
-          : "edge bg-paper text-ink shadow-soft hover:-translate-y-0.5 hover:bg-cream-deep",
+          ? "bg-ink text-cream"
+          : "bg-paper text-ink shadow-[inset_0_0_0_1px_var(--line)] hover:shadow-[inset_0_0_0_1px_var(--fg)]",
         className,
       )}
     >
-      {swatch ? <span className="size-6 rounded-full border-2 border-white/70 shadow-sm" style={{ background: swatch }} aria-hidden /> : null}
+      {swatch ? <span className="size-6 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.15)]" style={{ background: swatch }} aria-hidden /> : null}
       <AnimatePresence initial={false}>
         {selected && !swatch ? (
           <motion.span {...iconSwap}>
-            <Check className="size-5" strokeWidth={3} aria-hidden />
+            <Check className="size-[18px]" strokeWidth={2.75} aria-hidden />
           </motion.span>
         ) : null}
       </AnimatePresence>

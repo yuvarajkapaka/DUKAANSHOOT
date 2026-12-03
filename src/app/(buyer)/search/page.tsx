@@ -148,9 +148,9 @@ function SearchInner() {
         <aside className="hidden lg:block" aria-label={t("filters")}>
           <div className="sticky top-24 grid gap-5 rounded-[var(--radius-card)] bg-paper p-5 shadow-soft">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg">{t("filters")}</h2>
+              <h2 className="font-display text-2xl leading-tight">{t("filters")}</h2>
               {activeFilters ? (
-                <button type="button" onClick={() => setParam({ city: null, size: null, min: null, max: null })} className="text-sm font-semibold text-accent-strong hover:underline">
+                <button type="button" onClick={() => setParam({ city: null, size: null, min: null, max: null })} className="link-draw text-[14px] font-semibold">
                   {t("clear")}
                 </button>
               ) : null}
@@ -166,9 +166,9 @@ function SearchInner() {
             setParam({ q: text });
             inputRef.current?.blur();
           }}
-          className="flex min-h-14 items-center gap-2 rounded-full border-2 border-line bg-paper px-4 shadow-soft focus-within:border-accent lg:hidden"
+          className="flex min-h-14 items-center gap-2 rounded-full bg-paper px-4 shadow-[inset_0_0_0_1px_var(--line)] transition-shadow duration-150 focus-within:shadow-[inset_0_0_0_1.5px_var(--fg)] lg:hidden"
         >
-          <Search className="size-6 shrink-0 text-accent-strong" aria-hidden />
+          <Search className="size-6 shrink-0 text-ink-soft" aria-hidden />
           <input
             ref={inputRef}
             value={text}
@@ -204,16 +204,16 @@ function SearchInner() {
           <Button variant="outline" size="sm" onClick={() => setFiltersOpen(true)} className="lg:hidden">
             <SlidersHorizontal aria-hidden />
             {t("filters")}
-            {activeFilters ? <span className="rounded-full bg-accent px-1.5 text-xs text-on-accent">{activeFilters}</span> : null}
+            {activeFilters ? <span className="num rounded-full bg-accent px-1.5 text-[12px] font-bold text-on-accent">{activeFilters}</span> : null}
           </Button>
         </div>
 
         {!q.q && !q.category && !activeFilters ? (
           <div className="mt-3">
-            <p className="mb-2 text-sm font-semibold text-ink-soft">{t("recent")}</p>
+            <p className="mb-2 text-[14px] font-semibold text-ink-soft">{t("recent")}</p>
             <div className="flex flex-wrap gap-2">
               {POPULAR.map((p) => (
-                <button key={p} type="button" onClick={() => setText(p)} className="min-h-10 rounded-full bg-accent-soft px-3 text-[15px] font-medium text-accent-strong active:scale-95">
+                <button key={p} type="button" onClick={() => setText(p)} className="min-h-10 rounded-full px-3.5 text-[15px] font-medium shadow-[inset_0_0_0_1px_var(--line)] transition-[box-shadow,transform] duration-150 hover:shadow-[inset_0_0_0_1px_var(--fg)] active:scale-95">
                   {p}
                 </button>
               ))}

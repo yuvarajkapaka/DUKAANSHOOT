@@ -3,11 +3,15 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { LogoDraw } from "@/components/brand/logo-draw";
-import { GoldRule, Grain, Jaali, RangoliMotif } from "@/components/brand/ornaments";
 import { useSession } from "@/components/providers";
 import { LOCALE_COOKIE } from "@/i18n/config";
 
-/** Splash (logo draws itself) → first visit: language + intro → sellers to their dashboard, everyone else to the marketplace. */
+/**
+ * Splash: the mark assembles itself, the name slides up out of its baseline,
+ * the promise fades in under it. Paper background, so it hands over to the
+ * installed-app splash (same colour) without a flash. All CSS: it plays before
+ * any JavaScript arrives on a slow connection.
+ */
 export default function Splash() {
   const t = useTranslations("common");
   const { status, profile } = useSession();
@@ -19,29 +23,25 @@ export default function Splash() {
       const chosen = document.cookie.split("; ").some((c) => c.startsWith(LOCALE_COOKIE + "="));
       if (!chosen) router.replace("/welcome");
       else router.replace(profile?.role === "seller" ? "/seller" : "/market");
-    }, 1300);
+    }, 1400);
     return () => clearTimeout(timer);
   }, [status, profile, router]);
 
   return (
-    <main className="panel-night relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 text-center">
-      {/* two vast rangoli mandalas turning behind the mark */}
-      <RangoliMotif className="spin-slow absolute -top-[22%] -left-[28%] size-[85vmin] text-gold-light opacity-[0.07]" />
-      <RangoliMotif className="spin-slow absolute -right-[32%] -bottom-[26%] size-[70vmin] text-accent opacity-[0.09]" />
-      <Jaali className="text-gold-light opacity-[0.07]" />
-      <Grain />
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 text-center">
+      <LogoDraw size={84} />
 
-      <div className="relative">
-        <span aria-hidden className="absolute inset-[-28%] rounded-full bg-accent/25 blur-3xl" style={{ animation: "glow-pulse 3.4s ease-in-out infinite" }} />
-        <LogoDraw />
-      </div>
-
-      <h1 className="anim-rise text-foil mt-7 font-display text-4xl font-semibold" style={{ animationDelay: "500ms" }}>
-        {t("appName")}
+      <h1 className="line-mask mt-7">
+        <span className="anim-line display text-[3.25rem] md:text-[4.5rem]" style={{ animationDelay: "380ms" }}>
+          {t("appName")}
+        </span>
       </h1>
-      <GoldRule className="anim-fade mt-4 w-40" />
-      <p className="anim-rise mt-4 max-w-xs text-lg text-[#e8e3f5]/75" style={{ animationDelay: "700ms" }}>
+      <p className="anim-rise mt-3 max-w-sm text-lg text-balance text-ink-soft" style={{ animationDelay: "620ms" }}>
         {t("tagline")}
+      </p>
+
+      <p className="anim-fade absolute inset-x-0 bottom-[max(28px,env(safe-area-inset-bottom))] text-sm text-ink-soft" style={{ animationDelay: "900ms" }} aria-hidden>
+        English · తెలుగు · हिन्दी
       </p>
     </main>
   );

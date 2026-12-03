@@ -16,7 +16,7 @@ import { LocalRepo } from "@/lib/client/local-repo";
 import { useTheme } from "@/lib/client/theme";
 import type { Address } from "@/lib/market/types";
 
-const input = "min-h-12 w-full rounded-xl border-2 border-line bg-paper px-3 text-lg outline-none focus:border-accent";
+const input = "field";
 
 function AccountInner() {
   const t = useTranslations("account");
@@ -48,8 +48,8 @@ function AccountInner() {
 
   const settingsCard = (
     <>
-      <section className="mt-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
-        <h2 className="mb-3 text-lg">{tc("language")}</h2>
+      <section className="mt-4 card-lux p-4 md:p-5">
+        <h2 className="mb-3 font-display text-2xl leading-tight">{tc("language")}</h2>
         <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={tc("language")}>
           {LOCALES.map((l) => (
             <Chip key={l} selected={l === locale} onClick={() => change(l)} className="justify-center px-2">
@@ -57,7 +57,7 @@ function AccountInner() {
             </Chip>
           ))}
         </div>
-        <h2 className="mt-5 mb-3 text-lg">{t("appearance")}</h2>
+        <h2 className="mt-5 mb-3 font-display text-2xl leading-tight">{t("appearance")}</h2>
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("appearance")}>
           <Chip selected={!theme.dark} onClick={() => theme.set(false)} className="justify-center">
             <Sun className="size-5" aria-hidden />
@@ -109,7 +109,7 @@ function AccountInner() {
     <>
       <AppHeader title={t("title")} width="3xl" />
       <main className="mx-auto max-w-3xl px-4">
-        <section className="flex items-center gap-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
+        <section className="flex items-center gap-4 card-lux p-4 md:p-5">
           <span className="flex size-16 items-center justify-center rounded-full bg-accent font-display text-2xl font-bold text-on-accent">{(profile.name || profile.shopName || "?").slice(0, 1).toUpperCase()}</span>
           <div className="min-w-0">
             <p className="truncate font-display text-xl">{profile.name || profile.shopName}</p>
@@ -120,17 +120,17 @@ function AccountInner() {
         <button
           type="button"
           onClick={startSelling}
-          className="mt-4 flex w-full items-center gap-3 rounded-[var(--radius-card)] bg-gradient-to-r from-saffron-500 to-saffron-400 p-4 text-left text-night shadow-warm transition-transform active:scale-[0.98]"
+          className="mt-4 flex w-full items-center gap-3 rounded-[var(--radius-card)] bg-ink p-4 text-left text-cream transition-transform duration-150 active:scale-[0.98]"
         >
           <Store className="size-8 shrink-0" aria-hidden />
           <span className="flex-1">
-            <span className="block font-display text-lg font-bold">{profile.role === "seller" ? t("sellerDashboard") : t("startSelling")}</span>
-            {profile.role !== "seller" ? <span className="text-[15px]">{t("startSellingHint")}</span> : null}
+            <span className="block font-display text-2xl leading-tight">{profile.role === "seller" ? t("sellerDashboard") : t("startSelling")}</span>
+            {profile.role !== "seller" ? <span className="text-[15px] text-cream/70">{t("startSellingHint")}</span> : null}
           </span>
           <ChevronRight className="size-6" aria-hidden />
         </button>
 
-        <section className="mt-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
+        <section className="mt-4 card-lux p-4 md:p-5">
           <div className="grid gap-3">
             <label className="grid gap-1 font-semibold">
               {t("name")}
@@ -153,13 +153,13 @@ function AccountInner() {
           </div>
         </section>
 
-        <section className="mt-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
-          <h2 className="mb-2 text-lg">{t("addresses")}</h2>
+        <section className="mt-4 card-lux p-4 md:p-5">
+          <h2 className="mb-2 font-display text-2xl leading-tight">{t("addresses")}</h2>
           {addresses.length ? (
             <ul className="grid gap-2">
               {addresses.map((a) => (
-                <li key={a.id} className="flex gap-2 rounded-2xl bg-saffron-50 p-3">
-                  <MapPin className="size-5 shrink-0 text-accent-strong" aria-hidden />
+                <li key={a.id} className="flex gap-2 rounded-[var(--radius-card)] bg-cream-deep p-3">
+                  <MapPin className="size-5 shrink-0 text-ink-soft" aria-hidden />
                   <span>
                     <b>{a.name}</b> · {a.line1}, {a.city} – {a.pincode}
                   </span>

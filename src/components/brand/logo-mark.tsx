@@ -1,11 +1,7 @@
 import { cn } from "@/lib/utils";
-import { RangoliMotif } from "./ornaments";
+import { AWNING, LENS } from "./logo-glyph";
 
-/**
- * The brand mark: a deep indigo tile with a gold rangoli mandala turning slowly
- * inside it, a 1px brass hairline, and a specular corner highlight. The wordmark
- * is set in the serif display face with a foil gradient.
- */
+/** The brand mark (awning over a lens) with the condensed wordmark beside it. */
 export function LogoMark({
   size = 40,
   label = "DukaanShoot",
@@ -21,19 +17,13 @@ export function LogoMark({
 }) {
   return (
     <span className={cn("inline-flex shrink-0 items-center gap-2.5", className)}>
-      <span
-        className="panel-night relative flex shrink-0 items-center justify-center rounded-[32%] shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold)_45%,transparent),0_6px_16px_-8px_rgb(21_18_46/0.6)]"
-        style={{ width: size, height: size }}
-        aria-hidden
-      >
-        <span className="bg-kolam absolute inset-0 rounded-[32%] text-gold-light opacity-20" />
-        <RangoliMotif className="spin-slow relative text-gold-light" strokeWidth={2.4} size={Math.round(size * 0.72)} />
-        {/* glass highlight across the top-left corner */}
-        <span className="absolute inset-0 rounded-[32%] bg-[linear-gradient(145deg,rgb(255_255_255/0.28),transparent_45%)]" />
-      </span>
-      {wordmark ? (
-        <span className={cn("font-display text-[21px] leading-none font-semibold tracking-[-0.02em]", wordClass)}>{label}</span>
-      ) : null}
+      <svg viewBox="0 0 512 512" width={size} height={size} aria-hidden className="shrink-0">
+        <rect width="512" height="512" rx="116" fill="#c8155e" />
+        <path d={AWNING} fill="#fff" />
+        <circle {...LENS} fill="none" stroke="#fff" strokeWidth="34" />
+        <circle cx={LENS.cx} cy={LENS.cy} r="16" fill="#fff" />
+      </svg>
+      {wordmark ? <span className={cn("font-display text-[22px] leading-none font-bold tracking-[-0.03em] [font-stretch:78%]", wordClass)}>{label}</span> : null}
     </span>
   );
 }

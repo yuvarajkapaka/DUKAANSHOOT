@@ -1,16 +1,20 @@
 import type { Transition, Variants } from "framer-motion";
 
 /**
- * DukaanShoot motion language — "Rangoli Grid · Atelier".
+ * DukaanShoot motion language — "Dukaan Studio".
  *
  * One source of truth for how things move. Every framer-motion component
  * imports from here, and the CSS twins (--ease-*, --dur-*) in globals.css
  * carry the same curves, so CSS keyframes and JS springs feel like one hand.
  *
- * Weighting: production polish first (soft springs, no overshoot, blur-to-focus
- * entrances, exits quieter than entrances), restraint for anything tapped many
- * times a day (tabs, chips, steppers: fast or instant), and real bounce kept
- * only for rare moments of joy (order placed, photos ready, first sale).
+ * Weighting: production polish first (soft springs, no overshoot, exits quieter
+ * than entrances), restraint for anything tapped many times a day (tabs, chips,
+ * steppers: fast or instant), and real bounce kept only for rare moments of joy
+ * (order placed, photos ready, first sale).
+ *
+ * The studio's own gestures: photographs are uncovered (`wipe`, like a print
+ * pulled from the bottom), headlines slide up out of their baseline (`lineUp`),
+ * and nothing loops to ask for attention.
  */
 
 type Bezier = [number, number, number, number];
@@ -57,7 +61,7 @@ const after = (t: Transition, delay?: number): Transition => (delay ? { ...t, de
 
 /** Text and small blocks: rise + come into focus (opacity · translateY · blur). */
 export const enter: Variants = {
-  hidden: { opacity: 0, y: 10, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 10, filter: "blur(3px)" },
   show: (delay?: number) => ({ opacity: 1, y: 0, filter: "blur(0px)", transition: after(spring.soft, delay) }),
   exit: { opacity: 0, y: -6, filter: "blur(2px)", transition: ease.exit },
 };
@@ -97,16 +101,39 @@ export const slide: Variants = {
   exit: (dir: number = 1) => ({ opacity: 0, x: -20 * dir, filter: "blur(2px)", transition: ease.exit }),
 };
 
+/**
+ * Photographs: uncovered from the bottom edge, with a slight settle in scale.
+ * A wipe moves no content across the screen, so it stays on (as a plain fade
+ * of the mask) for reduced-motion users too.
+ */
+export const wipe: Variants = {
+  hidden: { clipPath: "inset(100% 0% 0% 0%)", scale: 1.06 },
+  show: (delay?: number) => ({
+    clipPath: "inset(0% 0% 0% 0%)",
+    scale: 1,
+    // per-property transitions, so the delay has to be written into each one
+    transition: { clipPath: after({ duration: 0.8, ease: EASE.out }, delay), scale: after({ duration: 1.1, ease: EASE.out }, delay) },
+  }),
+  exit: { opacity: 0, transition: ease.exit },
+};
+
+/** One line of display type sliding up out of its baseline. Wrap it in `.line-mask`. */
+export const lineUp: Variants = {
+  hidden: { y: "105%" },
+  show: (delay?: number) => ({ y: "0%", transition: after({ duration: DUR.slow, ease: EASE.out }, delay) }),
+  exit: { y: "-30%", opacity: 0, transition: ease.exit },
+};
+
 /** A parent that reveals its children one after another. */
 export const stagger = (step = 0.05, delay = 0): Variants => ({
   hidden: {},
   show: { transition: { staggerChildren: step, delayChildren: delay } },
 });
 
-/** A hairline rule drawing itself across from the left. */
+/** A rule drawing itself across from the left (set `origin-left` on the element). */
 export const drawX: Variants = {
-  hidden: { scaleX: 0, opacity: 0 },
-  show: { scaleX: 1, opacity: 1, transition: { duration: DUR.slow, ease: EASE.out, delay: 0.1 } },
+  hidden: { scaleX: 0 },
+  show: { scaleX: 1, transition: { duration: DUR.slow, ease: EASE.out, delay: 0.05 } },
 };
 
 /* ------------------------------------------------------------------ props

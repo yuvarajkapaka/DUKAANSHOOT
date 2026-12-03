@@ -74,15 +74,15 @@ function ProductsInner() {
               <li key={p.id} style={{ "--i": i } as React.CSSProperties}>
                 <Link
                   href={`/seller/products/${p.id}`}
-                  className={cn("flex gap-3 rounded-[var(--radius-card)] bg-paper p-3 shadow-soft transition-transform active:scale-[0.98]", fresh === p.id && "ring-2 ring-accent shadow-[0_0_0_6px_var(--accent-glow)]")}
+                  className={cn("flex gap-3 card-lux p-3 transition-transform active:scale-[0.98]", fresh === p.id && "ring-2 ring-accent shadow-[0_0_0_6px_var(--accent-glow)]")}
                 >
-                  <span className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl bg-saffron-50">
+                  <span className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl bg-cream-deep">
                     <SmartImage src={p.images[0]} alt="" sizes="80px" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 leading-snug font-semibold">{p.title}</span>
                     <span className="block font-display text-lg font-bold">{rupees(p.pricePaise)}</span>
-                    <span className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-ink-soft">
+                    <span className="mt-1 flex flex-wrap items-center gap-2 text-[14px] text-ink-soft">
                       <span className={cn("rounded-full px-2 py-0.5 font-bold", TONE[p.status])}>{t(p.status)}</span>
                       <span>{t("stock", { n: p.stock })}</span>
                       <span className="inline-flex items-center gap-0.5">

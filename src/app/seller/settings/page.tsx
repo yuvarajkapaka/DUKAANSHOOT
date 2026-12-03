@@ -17,14 +17,14 @@ import { BACKGROUNDS, GENDERS, SHOP_TYPES, type LookOptions, type ShopType } fro
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5 rounded-[var(--radius-card)] bg-paper p-4 shadow-soft">
+    <section className="mt-5 card-lux p-4 md:p-5">
       <h2 className="mb-3 text-lg font-bold">{title}</h2>
       {children}
     </section>
   );
 }
 
-const input = "min-h-12 w-full rounded-xl border-2 border-line bg-cream px-3 text-lg outline-none focus:border-saffron-500";
+const input = "field";
 
 export default function SettingsPage() {
   const t = useTranslations("settings");
@@ -171,11 +171,11 @@ export default function SettingsPage() {
 
         <section className="mt-5 grid gap-2 rounded-[var(--radius-card)] bg-paper p-4 text-[15px] shadow-soft">
           <p className="flex items-center gap-2">
-            <Cpu className="size-5 text-saffron-700" aria-hidden />
+            <Cpu className="size-5 text-ink-soft" aria-hidden />
             <span className="font-semibold">{t("aiMode")}:</span> {config.provider === "real" ? t("aiReal") : t("aiMock")}
           </p>
           <p className="flex items-center gap-2">
-            <Database className="size-5 text-saffron-700" aria-hidden />
+            <Database className="size-5 text-ink-soft" aria-hidden />
             <span className="font-semibold">{t("dataMode")}:</span> {repo.kind === "local" ? t("dataLocal") : t("dataCloud")}
           </p>
           {profile.email ? <p className="text-ink-soft">{profile.email}</p> : null}

@@ -29,7 +29,6 @@ import { CATEGORIES } from "@/lib/market/types";
 import { DUR, EASE, spring, valueRoll } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./brand/logo-mark";
-import { Zari } from "./brand/ornaments";
 import { LanguageSwitcher } from "./language-switcher";
 import { CartDrawer } from "./market/cart-drawer";
 import { useMarketState } from "./market-state";
@@ -39,26 +38,34 @@ import { useInstallPrompt } from "./service-worker";
 export function DemoBadge({ className }: { className?: string }) {
   const t = useTranslations("common");
   return (
-    <span className={cn("panel-night inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-[0.14em] text-gold-light uppercase shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold)_40%,transparent)]", className)}>
-      <Zari className="size-2" />
+    <span className={cn("inline-flex items-center gap-1.5 rounded-md bg-haldi px-2 py-0.5 text-[12px] font-bold text-on-gold", className)}>
       {t("demo")}
     </span>
   );
 }
 
+/** the balance the pill last showed: the header remounts on every page, and the
+    number should only roll when it actually changed (a purchase, a generation) */
+let shownCredits: number | null = null;
+
 export function CreditsPill() {
   const { profile } = useSession();
   const t = useTranslations("common");
+  const credits = profile?.credits ?? null;
+  const changed = shownCredits !== null && credits !== null && shownCredits !== credits;
+  useEffect(() => {
+    if (credits !== null) shownCredits = credits;
+  }, [credits]);
   if (!profile || profile.role !== "seller") return null;
   return (
     <Link
       href="/seller/credits"
-      className={cn("edge inline-flex min-h-12 items-center gap-1.5 rounded-full px-3.5 font-display text-[16px] font-semibold shadow-soft transition-transform hover:-translate-y-0.5", profile.credits < 4 ? "bg-red-50 text-danger" : "bg-paper")}
+      className={cn("num inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[17px] font-bold transition-[box-shadow]", profile.credits < 4 ? "bg-danger/10 text-danger" : "bg-paper shadow-[inset_0_0_0_1px_var(--line)] hover:shadow-[inset_0_0_0_1px_var(--fg)]")}
       aria-label={t("photosLeft", { count: profile.credits })}
       title={t("photosLeft", { count: profile.credits })}
     >
-      <Coins className="size-5 text-gold" aria-hidden />
-      <motion.span key={profile.credits} {...valueRoll} className="tabular-nums">
+      <Coins className="size-[18px]" aria-hidden />
+      <motion.span key={profile.credits} {...valueRoll} initial={changed ? valueRoll.initial : false} className="tabular-nums">
         {profile.credits}
       </motion.span>
     </Link>
@@ -75,13 +82,13 @@ function Badge({ n, bumpEvent }: { n: number; bumpEvent?: string }) {
   }, [bumpEvent]);
   if (!n) return null;
   return (
-    <span key={k} className={cn("absolute -top-2.5 -right-3 flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] leading-5 font-extrabold text-on-accent ring-2 ring-paper shadow-[0_2px_6px_-2px_rgb(21_18_46/0.6)]", k && "anim-bump")}>
+    <span key={k} className={cn("num absolute -top-2 -right-2.5 flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[12px] leading-5 font-bold text-on-accent ring-2 ring-cream", k && "anim-bump")}>
       {n > 9 ? "9+" : n}
     </span>
   );
 }
 
-const iconBtn = "edge relative inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-paper shadow-soft transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-warm active:translate-y-px";
+const iconBtn = "relative inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-[background-color,transform] duration-150 hover:bg-ink/[0.06] active:scale-95";
 
 export function BellButton({ withLabel }: { withLabel?: boolean }) {
   const { profile } = useSession();
@@ -99,7 +106,7 @@ export function BellButton({ withLabel }: { withLabel?: boolean }) {
   );
 }
 
-const navLabelBtn = "relative flex min-h-12 min-w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[13px] font-semibold transition-colors hover:bg-accent-soft";
+const navLabelBtn = "relative flex min-h-12 min-w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[13px] font-semibold transition-colors hover:bg-ink/[0.06]";
 
 /** Phones/tablets: goes to /cart. Desktop: opens the slide-in cart drawer. */
 export function CartButton({ withLabel }: { withLabel?: boolean }) {
@@ -136,7 +143,7 @@ export function InstallButton({ className }: { className?: string }) {
   const { available, install } = useInstallPrompt();
   if (!available) return null;
   return (
-    <button type="button" onClick={install} className={cn("panel-night inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-ivory shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold)_35%,transparent),var(--shadow-e2)] transition-transform hover:-translate-y-0.5", className)}>
+    <button type="button" onClick={install} className={cn("inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-[15px] font-semibold text-cream transition-transform active:scale-95", className)}>
       <Download className="size-5" aria-hidden />
       {t("install")}
     </button>
@@ -168,9 +175,9 @@ function SearchBoxInner({ big }: { big?: boolean }) {
         e.preventDefault();
         router.push(`/search?q=${encodeURIComponent(q.trim())}`);
       }}
-      className={cn("edge flex min-w-0 flex-1 items-center gap-2 rounded-full bg-paper px-4 shadow-soft transition-shadow focus-within:shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold)_60%,transparent),0_0_0_4px_color-mix(in_oklab,var(--gold)_18%,transparent)]", big ? "min-h-13" : "min-h-12")}
+      className={cn("flex min-w-0 flex-1 items-center gap-2.5 rounded-full bg-paper px-4 shadow-[inset_0_0_0_1px_var(--line)] transition-shadow duration-150 focus-within:shadow-[inset_0_0_0_1.5px_var(--fg)]", big ? "min-h-12" : "min-h-11")}
     >
-      <Search className="size-5 shrink-0 text-gold-deep" aria-hidden />
+      <Search className="size-[18px] shrink-0 text-ink-soft" aria-hidden />
       <input
         ref={ref}
         id="site-search"
@@ -180,9 +187,9 @@ function SearchBoxInner({ big }: { big?: boolean }) {
         enterKeyHint="search"
         placeholder={t("searchPlaceholder")}
         aria-label={t("searchPlaceholder")}
-        className="min-h-11 w-full min-w-0 bg-transparent text-base outline-none"
+        className="min-h-10 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-ink-soft"
       />
-      <kbd className="hidden shrink-0 rounded-md border border-line bg-cream-deep px-1.5 text-xs text-ink-soft xl:inline" aria-hidden>
+      <kbd className="hidden shrink-0 rounded border border-line px-1.5 font-sans text-xs text-ink-soft xl:inline" aria-hidden>
         /
       </kbd>
     </form>
@@ -190,7 +197,7 @@ function SearchBoxInner({ big }: { big?: boolean }) {
 }
 function SearchBox(props: { big?: boolean }) {
   return (
-    <Suspense fallback={<div className="edge min-h-12 flex-1 rounded-full bg-paper shadow-soft" />}>
+    <Suspense fallback={<div className="min-h-11 flex-1 rounded-full bg-paper shadow-[inset_0_0_0_1px_var(--line)]" />}>
       <SearchBoxInner {...props} />
     </Suspense>
   );
@@ -215,22 +222,22 @@ function CategoriesMenu() {
   }, [open]);
   return (
     <div ref={box} className="relative shrink-0">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="inline-flex min-h-12 items-center gap-1 rounded-full px-3 font-semibold transition-colors hover:bg-accent-soft">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 font-semibold transition-colors hover:bg-ink/[0.06]">
         {ts("category")}
-        <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} aria-hidden />
+        <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180")} aria-hidden />
       </button>
       {/* grows out of its trigger (top-left origin), leaves quicker than it came */}
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="card-lux absolute top-full left-0 z-40 mt-2 grid w-60 origin-top-left gap-0.5 p-2"
+            className="card-lux absolute top-full left-0 z-40 mt-2 grid w-60 origin-top-left gap-0.5 p-1.5 shadow-[0_0_0_1px_var(--hairline),var(--shadow-e3)]"
             initial={{ opacity: 0, scale: 0.96, y: -4, filter: "blur(4px)" }}
             animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)", transition: spring.snappy }}
             exit={{ opacity: 0, scale: 0.98, y: -2, transition: { duration: DUR.micro, ease: EASE.in } }}
           >
             {CATEGORIES.map((c) => (
-              <Link key={c} href={`/search?category=${c}`} onClick={() => setOpen(false)} className="group/cat flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium transition-colors hover:bg-accent-soft">
-                <span aria-hidden className={cn(`tile tile-${c}`, "size-5 shrink-0 rounded-md shadow-[0_0_0_1px_var(--hairline)] transition-transform group-hover/cat:scale-110")} />
+              <Link key={c} href={`/search?category=${c}`} onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 font-medium transition-colors hover:bg-ink/[0.05]">
+                <span aria-hidden className={cn(`tile tile-${c}`, "size-3 shrink-0 rounded-full")} />
                 {t(c)}
               </Link>
             ))}
@@ -284,7 +291,7 @@ export function AppHeader({
     <button
       type="button"
       onClick={() => (back === true ? router.back() : router.push(back))}
-      className="-ml-1 inline-flex min-h-12 shrink-0 items-center gap-1 rounded-full pr-3 pl-2 font-semibold transition-colors hover:bg-accent-soft"
+      className="-ml-2 inline-flex min-h-12 shrink-0 items-center gap-1 rounded-full pr-3 pl-2 font-semibold transition-colors hover:bg-ink/[0.06]"
     >
       <ArrowLeft className="size-6" aria-hidden />
       <span className={cn(title && collapsed && "sr-only md:not-sr-only")}>{t("back")}</span>
@@ -293,7 +300,7 @@ export function AppHeader({
 
   const logo = (
     <Link href={buyer ? "/market" : "/seller"} className="flex shrink-0 items-center" aria-label={t("appName")}>
-      <LogoMark size={40} label={t("appName")} wordClass={cn((profile?.isDemo || title) && "hidden min-[500px]:inline", buyer && "md:hidden lg:inline")} />
+      <LogoMark size={34} label={t("appName")} wordClass={cn((profile?.isDemo || title) && "hidden min-[500px]:inline", buyer && "md:hidden lg:inline")} />
     </Link>
   );
 
@@ -304,7 +311,7 @@ export function AppHeader({
         <div className={cn("mx-auto flex min-h-16 items-center gap-1.5 px-3 min-[400px]:gap-2 min-[400px]:px-4", buyer && "lg:hidden", width)}>
           {backBtn ?? (buyer || !profile ? logo : <span className="md:hidden">{logo}</span>)}
           {title ? (
-            <span className={cn("min-w-0 truncate font-display text-lg font-semibold transition-[opacity,transform] duration-200 md:hidden", collapsed ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")} aria-hidden={!collapsed}>
+            <span className={cn("min-w-0 truncate font-display text-xl transition-[opacity,transform] duration-200 md:hidden", collapsed ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")} aria-hidden={!collapsed}>
               {title}
             </span>
           ) : profile?.isDemo ? (
@@ -315,7 +322,7 @@ export function AppHeader({
               <SearchBox />
             </div>
           ) : (
-            <span className="hidden min-w-0 flex-1 truncate font-display text-xl md:block">{title}</span>
+            <span className="hidden min-w-0 flex-1 truncate font-display text-[1.9rem] leading-none md:block">{title}</span>
           )}
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
             {actions}
@@ -338,7 +345,7 @@ export function AppHeader({
             {profile?.isDemo ? <DemoBadge /> : null}
             <CategoriesMenu />
             <SearchBox big />
-            <nav className="flex items-center gap-1" aria-label={tn("main")}>
+            <nav data-tabnav className="flex items-center gap-1" aria-label={tn("main")}>
               <Link href="/wishlist" className={navLabelBtn} aria-label={tn("wishlist")} title={tn("wishlist")}>
                 <Heart className="size-6" aria-hidden />
                 <span className="hidden xl:inline" aria-hidden>{tn("wishlist")}</span>
@@ -362,9 +369,11 @@ export function AppHeader({
 
       {title || (buyer && back) ? (
         <div className={cn("mx-auto px-4 lg:px-6", width)}>
-          {back ? <div className="hidden pt-3 lg:block">{backBtn}</div> : null}
+          {/* desktop buyers: the marketplace navbar has no back button, so it sits under it
+              (the seller header row already shows one) */}
+          {back && buyer ? <div className="hidden pt-3 lg:block">{backBtn}</div> : null}
           {title ? (
-            <h1 className={cn("origin-left pt-1 pb-2 font-display text-[1.75rem] leading-tight transition-[opacity,transform] duration-200 md:text-[2rem]", collapsed ? "-translate-y-2 scale-95 opacity-0 md:translate-y-0 md:scale-100 md:opacity-100" : "opacity-100", !buyer && "md:hidden")}>{title}</h1>
+            <h1 className={cn("origin-left pt-1 pb-3 font-display text-[2.1rem] leading-[1.02] transition-[opacity,transform] duration-200 md:text-[2.6rem]", collapsed ? "-translate-y-2 scale-95 opacity-0 md:translate-y-0 md:scale-100 md:opacity-100" : "opacity-100", !buyer && "md:hidden")}>{title}</h1>
           ) : null}
         </div>
       ) : null}
@@ -403,15 +412,16 @@ export function BottomNav({ side }: { side: "buyer" | "seller" }) {
   const items = side === "seller" ? SELLER_NAV : BUYER_NAV;
   const active = useActive(items);
   return (
-    <nav className="safe-bottom no-print glass-paper fixed inset-x-0 bottom-0 z-30 border-t border-hairline shadow-[0_-8px_24px_-18px_rgb(21_18_46/0.6)] md:hidden" aria-label={t("main")}>
+    <nav data-tabnav className="safe-bottom no-print glass-paper fixed inset-x-0 bottom-0 z-30 border-t border-hairline md:hidden" aria-label={t("main")}>
       <ul className="mx-auto grid max-w-[560px] grid-cols-5">
         {items.map(({ href, icon: Icon, key }) => {
           const on = active === href;
           return (
             <li key={href}>
-              <Link href={href} aria-current={on ? "page" : undefined} className={cn("relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-[12px] leading-tight font-semibold", on ? "text-ink" : "text-ink-soft")}>
-                {on ? <motion.span layoutId={`nav-pill-${side}`} className="absolute top-1.5 h-8 w-14 rounded-full bg-foil shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold-deep)_45%,transparent),0_6px_14px_-6px_rgb(21_18_46/0.5)]" transition={spring.snappy} /> : null}
-                <Icon key={on ? "on" : "off"} className={cn("relative size-6", on && "anim-settle text-on-gold")} aria-hidden />
+              <Link href={href} aria-current={on ? "page" : undefined} className={cn("relative flex min-h-16 flex-col items-center justify-center gap-1 text-[13px] leading-tight font-semibold transition-colors duration-150", on ? "text-ink" : "text-ink-soft")}>
+                {/* a short ink bar on the top edge slides to the active tab */}
+                {on ? <motion.span layoutId={`nav-pill-${side}`} className="absolute -top-px h-[3px] w-8 rounded-b-full bg-ink" transition={spring.snappy} /> : null}
+                <Icon key={on ? "on" : "off"} className={cn("relative size-6", on && "anim-settle")} strokeWidth={on ? 2.25 : 1.75} aria-hidden />
                 <span className="relative max-w-full truncate px-0.5">{t(key)}</span>
               </Link>
             </li>
@@ -436,15 +446,16 @@ export function SideNav({ side }: { side: "buyer" | "seller" }) {
   const full = side === "seller" && desktop && !collapsedPref;
   return (
     <nav
+      data-tabnav
       aria-label={t("main")}
       className={cn(
-        "no-print safe-top glass-paper fixed inset-y-0 left-0 z-30 hidden flex-col gap-1 border-r border-hairline px-3 pb-4 shadow-[1px_0_24px_-18px_rgb(21_18_46/0.6)] md:flex",
+        "no-print safe-top fixed inset-y-0 left-0 z-30 hidden flex-col gap-0.5 border-r border-hairline bg-cream px-3 pb-4 md:flex",
         side === "buyer" && "lg:hidden",
         full ? "w-[var(--sidebar-w)]" : "w-[76px]",
       )}
     >
       <Link href={side === "seller" ? "/seller" : "/market"} className={cn("mt-3 mb-4 flex min-h-12 items-center gap-2", full ? "px-2" : "justify-center")} aria-label={tc("appName")}>
-        <LogoMark size={42} label={tc("appName")} wordmark={full} />
+        <LogoMark size={34} label={tc("appName")} wordmark={full} />
       </Link>
       {items.map(({ href, icon: Icon, key }) => {
         const on = active === href;
@@ -456,32 +467,32 @@ export function SideNav({ side }: { side: "buyer" | "seller" }) {
             aria-label={full ? undefined : t(key)}
             data-tip={full ? undefined : t(key)}
             className={cn(
-              "relative flex min-h-12 items-center gap-3 rounded-2xl font-semibold transition-colors hover:bg-accent-soft",
+              "relative flex min-h-11 items-center gap-3 rounded-[10px] font-semibold transition-colors duration-150",
               full ? "px-3" : "justify-center",
-              on ? "text-ink" : "text-ink-soft",
+              on ? "text-cream" : "text-ink-soft hover:bg-ink/[0.05] hover:text-ink",
             )}
           >
-            {on ? <motion.span layoutId={`rail-pill-${side}`} className="absolute inset-0 rounded-2xl bg-foil shadow-[0_0_0_1px_color-mix(in_oklab,var(--gold-deep)_45%,transparent),0_8px_18px_-8px_rgb(21_18_46/0.45)]" transition={spring.snappy} /> : null}
-            <Icon key={on ? "on" : "off"} className={cn("relative size-6 shrink-0", on && "anim-settle text-on-gold")} aria-hidden />
-            {full ? <span className={cn("relative", on && "font-bold text-on-gold")}>{t(key)}</span> : null}
+            {on ? <motion.span layoutId={`rail-pill-${side}`} className="absolute inset-0 rounded-[10px] bg-ink" transition={spring.snappy} /> : null}
+            <Icon className="relative size-[22px] shrink-0" strokeWidth={on ? 2.25 : 1.75} aria-hidden />
+            {full ? <span className="relative">{t(key)}</span> : null}
           </Link>
         );
       })}
       {side === "seller" ? (
         <div className="mt-auto grid gap-1">
-          <Link href="/market" data-tip={full ? undefined : t("home")} aria-label={full ? undefined : t("home")} className={cn("flex min-h-12 items-center gap-3 rounded-2xl text-ink-soft hover:bg-accent-soft", full ? "px-3" : "justify-center")}>
-            <Home className="size-6 shrink-0" aria-hidden />
+          <Link href="/market" data-tip={full ? undefined : t("home")} aria-label={full ? undefined : t("home")} className={cn("flex min-h-11 items-center gap-3 rounded-[10px] text-ink-soft transition-colors hover:bg-ink/[0.05] hover:text-ink", full ? "px-3" : "justify-center")}>
+            <Home className="size-[22px] shrink-0" strokeWidth={1.75} aria-hidden />
             {full ? <span className="font-semibold">{t("home")}</span> : null}
           </Link>
           <button
             type="button"
             onClick={() => setCollapsed(!collapsedPref)}
-            className={cn("hidden min-h-12 items-center gap-3 rounded-2xl text-ink-soft hover:bg-accent-soft lg:flex", full ? "px-3" : "justify-center")}
+            className={cn("hidden min-h-11 items-center gap-3 rounded-[10px] text-ink-soft transition-colors hover:bg-ink/[0.05] hover:text-ink lg:flex", full ? "px-3" : "justify-center")}
             aria-label={full ? "Collapse" : "Expand"}
             aria-expanded={full}
             data-tip={full ? undefined : "Expand"}
           >
-            {full ? <PanelLeftClose className="size-6" aria-hidden /> : <PanelLeftOpen className="size-6" aria-hidden />}
+            {full ? <PanelLeftClose className="size-[22px]" strokeWidth={1.75} aria-hidden /> : <PanelLeftOpen className="size-[22px]" strokeWidth={1.75} aria-hidden />}
           </button>
         </div>
       ) : null}
@@ -504,8 +515,8 @@ export function Shell({ side, children, hideNav }: { side: "buyer" | "seller"; c
 export function PageSkeleton() {
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-4" aria-busy="true">
-      <div className="skeleton h-12 rounded-2xl" />
-      <div className="skeleton h-40 rounded-[var(--radius-lux)]" />
+      <div className="skeleton h-12 rounded-[var(--radius-card)]" />
+      <div className="skeleton h-40 rounded-[var(--radius-card)]" />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="skeleton aspect-[4/5] rounded-[var(--radius-card)]" />
